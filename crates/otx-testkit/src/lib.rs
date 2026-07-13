@@ -2,6 +2,10 @@
 
 //! Deterministic test utilities.
 
+pub mod secret_store;
+
+pub use secret_store::InMemorySecretStore;
+
 /// Fault model for a virtual optical channel.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ChannelFaults {

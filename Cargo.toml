@@ -25,14 +25,18 @@ rust-version = "1.97"
 publish = false
 
 [workspace.lints.rust]
-unsafe_code = "forbid"
+# `deny`, not `forbid`: docs/14_CODING_STANDARDS.md §2.1 requires unsafe off by default but
+# explicitly allows one audited native-code module per crate that must wrap native code (e.g.
+# otx-storage's Windows DPAPI adapter) via a narrow, reason-commented `#[allow(unsafe_code)]`.
+# `forbid` would make that documented exception impossible to express.
+unsafe_code = "deny"
 unreachable_pub = "warn"
 unused_must_use = "deny"
 
 [workspace.lints.clippy]
-all = "warn"
-pedantic = "warn"
-nursery = "warn"
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
@@ -42,3 +46,14 @@ unimplemented = "deny"
 # Add shared dependencies only during Goal 0 after checking current official versions
 # and updating docs/11_DEPENDENCY_LICENSE_MATRIX.md.
 [workspace.dependencies]
+uuid = { version = "1.23", default-features = false, features = ["v4", "serde"] }
+serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
+ciborium = { version = "0.2", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+hmac = { version = "0.13", default-features = false }
+thiserror = { version = "2.0", default-features = false }
+async-trait = "0.1"
+tokio = { version = "1.52", default-features = false }
+tempfile = "3.27"
+windows = { version = "0.62", default-features = false }
+zeroize = { version = "1.9", default-features = false }

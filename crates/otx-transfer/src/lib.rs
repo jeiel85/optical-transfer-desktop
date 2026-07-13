@@ -3,8 +3,11 @@
 //! Streaming transfer orchestration.
 
 /// Direction of a logical transfer relative to the local endpoint.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum TransferDirection {
-    Sending,
-    Receiving,
-}
+///
+/// Defined in `otx-protocol` because `otx-storage` journals also need it without depending on
+/// `otx-transfer`.
+pub use otx_protocol::TransferDirection;
+
+pub mod receiver;
+
+pub use receiver::{FileReceiver, FinSummary, IncomingBlockEvent, ReceiveOutcome, TransferError};

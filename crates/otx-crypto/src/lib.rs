@@ -2,7 +2,7 @@
 
 //! Cryptographic boundary.
 //!
-//! Goal 4 adds approved RustCrypto dependencies and deterministic vectors. Do not add custom
+//! Goal 4 adds approved `RustCrypto` dependencies and deterministic vectors. Do not add custom
 //! cryptographic primitives here.
 
 /// Direction used for independent traffic keys.

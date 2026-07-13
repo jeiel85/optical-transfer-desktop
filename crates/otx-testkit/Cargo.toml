@@ -10,3 +10,10 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-storage = { path = "../otx-storage", version = "0.1.0" }
+uuid.workspace = true
+async-trait.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

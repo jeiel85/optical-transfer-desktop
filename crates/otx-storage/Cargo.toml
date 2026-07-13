@@ -10,3 +10,20 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-protocol = { path = "../otx-protocol", version = "0.1.0" }
+uuid.workspace = true
+serde.workspace = true
+ciborium.workspace = true
+sha2.workspace = true
+hmac.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+zeroize.workspace = true
+tokio = { workspace = true, features = ["fs", "rt", "macros", "sync", "time", "io-util"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
