@@ -1,0 +1,17 @@
+# Force LF line endings for text files regardless of platform or local
+# core.autocrlf, so rustfmt (newline_style = "Unix" in rustfmt.toml) and
+# other line-ending-sensitive tooling are consistent on Windows and Linux.
+* text=auto eol=lf
+
+# Genuine binary assets: never text-normalized or line-ending converted.
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.zip binary
