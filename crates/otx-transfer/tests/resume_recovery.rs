@@ -9,6 +9,11 @@
 //! stream; `otx_storage::reconcile_offer_entry` authorizes resuming it against a freshly presented
 //! resume capability; and a brand new `FileReceiver` finishes the transfer.
 
+#![allow(
+    clippy::indexing_slicing,
+    reason = "panicking on an unexpected index is the correct test-failure behavior"
+)]
+
 use otx_protocol::{BlockIndex, StreamUuid};
 use otx_storage::{
     AcceptedFile, CollisionPolicy, FileFingerprint, FilesystemReceiveStorage, PresentedResumeClaim,

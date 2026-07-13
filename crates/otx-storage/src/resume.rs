@@ -20,9 +20,13 @@ use crate::secret_store::{ResumeCapability, SecretRef};
 /// transfer is the caller's policy.
 #[derive(Debug, Clone)]
 pub struct StaleTransfer {
+    /// Stable identity of the discovered stream.
     pub stream_uuid: StreamUuid,
+    /// Path of the discovered `.otx-part-<uuid>` partial file.
     pub partial_path: PathBuf,
+    /// Path of the discovered `.otx-journal-<uuid>` journal file.
     pub journal_path: PathBuf,
+    /// The journal's decoded, validated contents.
     pub journal: TransferJournalV1,
 }
 
@@ -96,9 +100,13 @@ pub async fn discover_stale_transfers(dir: &Path) -> Result<Vec<StaleTransfer>, 
 /// (`docs/03` §16.2, `docs/19_PAYLOAD_SCHEMAS.md` §19). Session/transport handling that produces
 /// this value is out of Goal 7 scope; this module only reconciles it against local journal state.
 pub struct PresentedResumeClaim {
+    /// Stream the claim is presented for.
     pub stream_uuid: StreamUuid,
+    /// Manifest hash the presenting endpoint claims this stream was accepted under.
     pub manifest_hash: [u8; 32],
+    /// The freshly presented, already-authenticated resume capability.
     pub presented_capability: ResumeCapability,
+    /// The presenting endpoint's current source-file fingerprint.
     pub source_fingerprint: FileFingerprint,
 }
 
@@ -107,13 +115,18 @@ pub struct PresentedResumeClaim {
 pub enum ReconcileDecision {
     /// Resume is authorized; data may resume from these already-verified blocks.
     Resume {
+        /// Block indices already verified before the restart.
         verified_blocks: Vec<BlockIndex>,
+        /// Sum of the logical lengths of `verified_blocks`.
         verified_transformed_bytes: u64,
     },
     /// Resume is refused; the stream must restart from zero. Never reveals which specific check
     /// failed to the wire (`docs/03` §16.2: "without exposing which secret field failed") — only
     /// to local logs/tests via `reason`.
-    RestartFromZero { reason: &'static str },
+    RestartFromZero {
+        /// Why resume was refused (local diagnostics only, never sent on the wire).
+        reason: &'static str,
+    },
 }
 
 /// Reconciles a presented resume claim against the local journal for `claim.stream_uuid` under
@@ -195,14 +208,20 @@ pub async fn reconcile_offer_entry(
 /// The sender-side entry a fresh `RESUME_OFFER` would carry for one stream (`docs/19` §19), built
 /// from a local sender journal and its protected capability.
 pub struct OfferEntry {
+    /// Identity of the sender's local journal for this stream.
     pub journal_id: Uuid,
+    /// Stream this offer entry is for.
     pub stream_uuid: StreamUuid,
+    /// Manifest hash the sender accepted this stream under.
     pub manifest_hash: [u8; 32],
+    /// The sender's recovered resume capability, ready to present fresh.
     pub presented_capability: ResumeCapability,
+    /// The sender's current source-file fingerprint.
     pub source_fingerprint: FileFingerprint,
     /// `(start, count)` pairs, sorted and non-overlapping, matching the wire's run-length
     /// encoding of completed block ranges (`docs/19` §19 key 7).
     pub completed_block_ranges: Vec<(u32, u32)>,
+    /// Sum of the logical lengths of the sender's verified blocks.
     pub verified_transformed_bytes: u64,
 }
 
@@ -263,6 +282,10 @@ fn ct_eq(a: &[u8; 32], b: &[u8; 32]) -> bool {
 }
 
 #[cfg(test)]
+#[allow(
+    clippy::indexing_slicing,
+    reason = "panicking on an unexpected index is the correct test-failure behavior"
+)]
 mod tests {
     use std::collections::HashMap;
     use std::sync::Mutex;

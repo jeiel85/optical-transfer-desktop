@@ -18,11 +18,13 @@ type HmacSha256 = Hmac<Sha256>;
 pub struct ResumeCapability([u8; 32]);
 
 impl ResumeCapability {
+    /// Wraps a raw 32-byte capability value.
     #[must_use]
     pub const fn from_bytes(bytes: [u8; 32]) -> Self {
         Self(bytes)
     }
 
+    /// Borrows the raw capability bytes.
     #[must_use]
     pub const fn as_bytes(&self) -> &[u8; 32] {
         &self.0
@@ -166,6 +168,7 @@ mod windows_dpapi {
     pub struct DpapiSecretStore;
 
     impl DpapiSecretStore {
+        /// Creates a new current-user DPAPI-backed secret store.
         #[must_use]
         pub const fn new() -> Self {
             Self
@@ -274,6 +277,10 @@ mod windows_dpapi {
 }
 
 #[cfg(test)]
+#[allow(
+    clippy::indexing_slicing,
+    reason = "panicking on an unexpected index is the correct test-failure behavior"
+)]
 mod tests {
     use super::{derive_resume_capability, hex_decode, hex_encode};
     use otx_protocol::StreamUuid;

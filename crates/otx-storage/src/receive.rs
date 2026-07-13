@@ -63,25 +63,40 @@ pub fn validate_leaf_filename(name: &str) -> Result<(), StorageError> {
 
 /// A receiver-accepted file, ready for [`ReceiveStorage::prepare`].
 pub struct AcceptedFile {
+    /// Directory the partial file and journal are written under.
     pub destination_dir: PathBuf,
+    /// Stable identity of the stream being accepted.
     pub stream_uuid: StreamUuid,
+    /// Sanitized leaf name to use for the final committed file.
     pub sanitized_name: String,
+    /// SHA-256 of the accepted manifest.
     pub manifest_hash: [u8; 32],
+    /// Original (pre-transform) file length in bytes.
     pub original_len: u64,
+    /// Transformed (on-wire) stream length in bytes.
     pub transformed_len: u64,
+    /// Logical length of every block except the final one.
     pub block_size: u32,
+    /// Total number of blocks in the transformed stream.
     pub block_count: u32,
+    /// Logical length of the final block.
     pub final_block_len: u32,
+    /// `SHA-256(resume_capability)` bound to this stream.
     pub resume_capability_hash: [u8; 32],
+    /// Acceptance time as Unix milliseconds, used as the journal's initial timestamp.
     pub accepted_at_unix_ms: i64,
 }
 
 /// A prepared, uncommitted partial file plus its paired journal.
 #[derive(Debug, Clone)]
 pub struct PartialFile {
+    /// Stable identity of the stream this partial file belongs to.
     pub stream_uuid: StreamUuid,
+    /// Path of the `.otx-part-<uuid>` partial file.
     pub partial_path: PathBuf,
+    /// Path of the paired `.otx-journal-<uuid>` journal file.
     pub journal_path: PathBuf,
+    /// Logical length of every block except the final one, cached from the journal.
     pub block_size: u32,
 }
 
@@ -95,17 +110,25 @@ pub type ResumeJournal = TransferJournalV1;
 /// bytes on disk. Full `original_sha256` verification after decompression is Goal 6 scope; until
 /// then this GOAL only supports streams where the transformed and original stream are identical.
 pub struct VerifiedFile {
+    /// SHA-256 of the original (pre-transform) file, as claimed by `FIN`.
     pub original_sha256: [u8; 32],
+    /// SHA-256 of the transformed stream; verified directly against partial-file bytes.
     pub transformed_sha256: [u8; 32],
+    /// Original (pre-transform) file length in bytes, as claimed by `FIN`.
     pub original_len: u64,
+    /// Transformed (on-wire) stream length in bytes; verified directly against partial-file
+    /// bytes.
     pub transformed_len: u64,
+    /// Sanitized leaf name to commit the file under.
     pub final_display_name: String,
+    /// How to resolve a name collision at the destination.
     pub collision_policy: CollisionPolicy,
 }
 
 /// A file successfully renamed into its committed destination path.
 #[derive(Debug, Clone)]
 pub struct CommittedFile {
+    /// Final path the file was renamed to.
     pub final_path: PathBuf,
 }
 
@@ -181,6 +204,7 @@ pub trait ReceiveStorage: Send + Sync {
 pub struct FilesystemReceiveStorage;
 
 impl FilesystemReceiveStorage {
+    /// Creates a new filesystem-backed [`ReceiveStorage`].
     #[must_use]
     pub const fn new() -> Self {
         Self
@@ -328,6 +352,13 @@ async fn sha256_file(path: &Path) -> Result<([u8; 32], u64), StorageError> {
         if read == 0 {
             break;
         }
+        // `AsyncReadExt::read` guarantees `read <= buf.len()`; slicing here (rather than a
+        // silently-lossy `.get(..read)` fallback) means a violated contract fails loudly instead
+        // of hashing the wrong bytes.
+        #[allow(
+            clippy::indexing_slicing,
+            reason = "read <= buf.len() is guaranteed by the AsyncRead contract"
+        )]
         hasher.update(&buf[..read]);
         total = total.saturating_add(read as u64);
     }

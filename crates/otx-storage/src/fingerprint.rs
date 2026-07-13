@@ -22,8 +22,11 @@ const WINDOW_LEN: u64 = 64 * 1024;
 /// A cheap, bounded proof that a file's content likely matches what a journal was created for.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FileFingerprint {
+    /// File size in bytes at the time the fingerprint was computed.
     pub size: u64,
+    /// Modification time as Unix seconds, if the filesystem exposes one.
     pub modified_unix_seconds: Option<i64>,
+    /// SHA-256 over the size, sampled-window offsets, and sampled-window bytes.
     pub sample_hash: [u8; 32],
 }
 
@@ -132,6 +135,10 @@ fn io_err(operation: &'static str, path: &Path, source: std::io::Error) -> Stora
 }
 
 #[cfg(test)]
+#[allow(
+    clippy::indexing_slicing,
+    reason = "panicking on an unexpected index is the correct test-failure behavior"
+)]
 mod tests {
     use super::FileFingerprint;
 

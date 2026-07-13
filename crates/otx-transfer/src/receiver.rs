@@ -24,16 +24,25 @@ use otx_storage::{
 /// verified plaintext of one whole transformed block, not a raw wire `DATA`/`REPAIR` symbol.
 pub enum IncomingBlockEvent {
     /// One fully reconstructed, verified block.
-    Block { index: BlockIndex, bytes: Vec<u8> },
+    Block {
+        /// Zero-based index of this block within the transformed stream.
+        index: BlockIndex,
+        /// Verified plaintext bytes of this block.
+        bytes: Vec<u8>,
+    },
     /// The sender's `FIN` (`docs/03_PROTOCOL_SPECIFICATION.md` §14.1).
     Fin(FinSummary),
 }
 
 /// Digest/length fields carried by `FIN`.
 pub struct FinSummary {
+    /// SHA-256 of the original (pre-transform) file, as claimed by the sender.
     pub original_sha256: [u8; 32],
+    /// SHA-256 of the transformed stream, as claimed by the sender.
     pub transformed_sha256: [u8; 32],
+    /// Original (pre-transform) file length in bytes, as claimed by the sender.
     pub original_len: u64,
+    /// Transformed (on-wire) stream length in bytes, as claimed by the sender.
     pub transformed_len: u64,
 }
 
@@ -41,7 +50,10 @@ pub struct FinSummary {
 #[derive(Debug)]
 pub enum ReceiveOutcome {
     /// A new block was written and checkpointed (or is pending the next checkpoint batch).
-    BlockAccepted { verified_transformed_bytes: u64 },
+    BlockAccepted {
+        /// Total verified transformed bytes after accepting this block.
+        verified_transformed_bytes: u64,
+    },
     /// A duplicate of an already-verified block was ignored (`docs/06` §13 idempotency rules).
     BlockAlreadyVerified,
     /// `FIN` verified and the file was committed to its final destination.
@@ -51,16 +63,23 @@ pub enum ReceiveOutcome {
 /// Errors from [`FileReceiver::handle_incoming_frame`] and construction.
 #[derive(Debug, thiserror::Error)]
 pub enum TransferError {
+    /// A storage-layer operation failed.
     #[error(transparent)]
     Storage(#[from] StorageError),
+    /// A block's byte length did not match the manifest's declared length for that index.
     #[error("received block {index:?} has length {actual}, expected {expected}")]
     BlockLengthMismatch {
+        /// The block index that failed the check.
         index: BlockIndex,
+        /// The length actually received.
         actual: usize,
+        /// The length the manifest declares for this index.
         expected: u64,
     },
+    /// A block arrived after the receiver had already completed or failed.
     #[error("a block was received while the receiver is not in the Receiving state")]
     WrongState,
+    /// `FIN` arrived while blocks were still unverified.
     #[error("FIN was received before all blocks were verified")]
     IncompleteAtFin,
 }

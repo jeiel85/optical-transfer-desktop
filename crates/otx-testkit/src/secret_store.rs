@@ -17,6 +17,7 @@ pub struct InMemorySecretStore {
 }
 
 impl InMemorySecretStore {
+    /// Creates a new, empty in-memory secret store.
     #[must_use]
     pub fn new() -> Self {
         Self::default()

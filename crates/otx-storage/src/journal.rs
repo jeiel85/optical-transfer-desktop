@@ -39,25 +39,43 @@ const MAX_SANITIZED_NAME_BYTES: usize = 255;
 /// to the surrounding manifest.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TransferJournalV1 {
+    /// On-disk schema version; must equal [`JOURNAL_FORMAT_VERSION`].
     pub format_version: u16,
+    /// Identity of this journal instance (regenerated if the stream restarts from zero).
     pub journal_id: Uuid,
+    /// Stable, wire-shared identity of the stream this journal tracks.
     pub stream_uuid: StreamUuid,
+    /// Whether the local endpoint is sending or receiving this stream.
     pub direction: TransferDirection,
+    /// When this journal was first created, as Unix milliseconds.
     pub created_at_unix_ms: i64,
+    /// When this journal was last checkpointed, as Unix milliseconds.
     pub updated_at_unix_ms: i64,
+    /// SHA-256 of the accepted manifest this journal was opened for.
     pub manifest_hash: [u8; 32],
+    /// Sanitized leaf display/file name for this stream.
     pub sanitized_name: String,
+    /// Original (pre-transform) file length in bytes.
     pub original_len: u64,
+    /// Transformed (on-wire) stream length in bytes.
     pub transformed_len: u64,
+    /// Logical length of every block except the final one.
     pub block_size: u32,
+    /// Total number of blocks in the transformed stream.
     pub block_count: u32,
+    /// Logical length of the final block (may be shorter than `block_size`).
     pub final_block_len: u32,
+    /// Sender-side source-file fingerprint, or [`FileFingerprint::unknown`] until a resume offer
+    /// presents one.
     pub source_fingerprint: FileFingerprint,
+    /// Fingerprint of this endpoint's own partial file, refreshed at each checkpoint.
     pub partial_fingerprint: FileFingerprint,
     /// Sorted, deduplicated, verified block indices (`docs/06` §10 `completed_blocks`, renamed
     /// to match `verifiedBlocks` in the reference schema).
     pub verified_blocks: Vec<BlockIndex>,
+    /// Sum of the logical lengths of every block in `verified_blocks`.
     pub verified_transformed_bytes: u64,
+    /// `SHA-256(resume_capability)`; the raw capability is never stored here.
     pub resume_capability_hash: [u8; 32],
     /// `ResumeSecretStore` reference for a sending stream; always `None` for a receiving stream
     /// (`docs/06` §10).
@@ -265,7 +283,7 @@ impl TransferJournalV1 {
         if self
             .verified_blocks
             .windows(2)
-            .any(|pair| pair[0] == pair[1])
+            .any(|pair| matches!(pair, [a, b] if a == b))
         {
             return Err(StorageError::JournalInvalid {
                 reason: "verified_blocks must not contain duplicates",
@@ -374,12 +392,11 @@ pub async fn read_journal(path: &Path) -> Result<TransferJournalV1, StorageError
         return Err(StorageError::JournalBadMagic);
     }
     let (body_len_bytes, rest) = rest.split_at(4);
-    let body_len = u32::from_le_bytes([
-        body_len_bytes[0],
-        body_len_bytes[1],
-        body_len_bytes[2],
-        body_len_bytes[3],
-    ]) as usize;
+    let body_len_array: [u8; 4] = body_len_bytes
+        .try_into()
+        .map_err(|_| StorageError::JournalTruncated)?;
+    let body_len = usize::try_from(u32::from_le_bytes(body_len_array))
+        .map_err(|_| StorageError::JournalTruncated)?;
     if rest.len() != body_len + 32 {
         return Err(StorageError::JournalTruncated);
     }
@@ -432,6 +449,10 @@ fn io_err(operation: &'static str, path: &Path, source: std::io::Error) -> Stora
 }
 
 #[cfg(test)]
+#[allow(
+    clippy::indexing_slicing,
+    reason = "panicking on an unexpected index is the correct test-failure behavior"
+)]
 mod tests {
     use super::{
         BlockIndex, FileFingerprint, StorageError, StreamUuid, TransferJournalV1, read_journal,
