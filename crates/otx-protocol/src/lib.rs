@@ -21,23 +21,42 @@ pub struct SessionId(pub [u8; 16]);
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FrameType {
+    /// Initial key-exchange offer.
     Hello = 0x01,
+    /// Response to `Hello`.
     HelloAck = 0x02,
+    /// Confirms derived key material.
     KeyConfirm = 0x03,
+    /// Negotiates optical calibration parameters.
     Calibrate = 0x04,
+    /// Keeps an idle session alive.
     Keepalive = 0x05,
+    /// Announces updated endpoint capabilities.
     CapsUpdate = 0x06,
+    /// Offers a batch of files for transfer.
     BatchOffer = 0x10,
+    /// Accepts a previously offered batch.
     BatchAccept = 0x11,
+    /// Describes the manifest of a batch.
     Manifest = 0x12,
+    /// Carries a data payload chunk.
     Data = 0x20,
+    /// Carries forward-error-correction repair data.
     Repair = 0x21,
+    /// Acknowledges received data.
     Ack = 0x22,
+    /// Carries flow-control data.
     Flow = 0x23,
+    /// Signals normal completion of a transfer.
     Fin = 0x30,
+    /// Acknowledges a `Fin`.
     FinAck = 0x31,
+    /// Cancels an in-progress transfer.
     Cancel = 0x32,
+    /// Carries an error report.
     Error = 0x33,
+    /// Offers to resume an interrupted transfer.
     ResumeOffer = 0x34,
+    /// Accepts a resume offer.
     ResumeAccept = 0x35,
 }
