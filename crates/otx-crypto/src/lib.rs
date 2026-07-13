@@ -8,6 +8,8 @@
 /// Direction used for independent traffic keys.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KeyDirection {
+    /// Key used for traffic from endpoint A to endpoint B.
     AtoB,
+    /// Key used for traffic from endpoint B to endpoint A.
     BtoA,
 }

@@ -30,6 +30,7 @@ publish = false
 # otx-storage's Windows DPAPI adapter) via a narrow, reason-commented `#[allow(unsafe_code)]`.
 # `forbid` would make that documented exception impossible to express.
 unsafe_code = "deny"
+missing_docs = "warn"
 unreachable_pub = "warn"
 unused_must_use = "deny"
 
@@ -42,6 +43,8 @@ expect_used = "deny"
 panic = "deny"
 todo = "deny"
 unimplemented = "deny"
+indexing_slicing = "warn"
+cast_possible_truncation = "warn"
 
 # Add shared dependencies only during Goal 0 after checking current official versions
 # and updating docs/11_DEPENDENCY_LICENSE_MATRIX.md.
