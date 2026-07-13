@@ -10,3 +10,11 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-protocol = { path = "../otx-protocol", version = "0.1.0" }
+otx-storage = { path = "../otx-storage", version = "0.1.0" }
+thiserror.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "fs"] }

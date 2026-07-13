@@ -27,14 +27,21 @@ Copyleft or source-disclosure obligations require explicit review and isolation.
 | RustCrypto ChaCha20Poly1305 | AEAD | pure Rust crypto crate | MIT or Apache-2.0 | approved |
 | `x25519-dalek` | key agreement | pure Rust | BSD-3-Clause | approved |
 | RustCrypto HKDF/HMAC/SHA2 | key schedule/digests | pure Rust | MIT or Apache-2.0 | approved |
-| `serde` / CBOR crate | serialization | deterministic bounded payloads | verify locked crates | approved after lock review |
-| `tokio` | async orchestration | backend actors and I/O | MIT | approved |
+| `serde` / `ciborium` | serialization | deterministic bounded payloads (incl. `TransferJournalV1` CBOR) | MIT or Apache-2.0 (`ciborium` Apache-2.0) | approved 2026-07-13, locked at serde 1.0.228 / ciborium 0.2.2 |
+| `tokio` | async orchestration | backend actors and I/O, storage/journal async traits | MIT | approved 2026-07-13, locked at 1.52.3 |
 | `tracing` | structured logging | redacted local logs | MIT | approved |
-| `uuid` | batch/stream IDs | random UUIDs | verify locked version | approved after lock review |
+| `uuid` | batch/stream IDs | random UUIDs | MIT or Apache-2.0 | approved 2026-07-13, locked at 1.23.5 |
 | `image` | image buffers/fixtures | QR/camera test and preview | verify locked graph | approved after lock review |
 | `proptest` | property testing | development only | verify locked version | dev approved |
 | `cargo-fuzz` / libFuzzer | fuzzing | development/CI | toolchain licenses | dev approved |
 | `cargo-deny` | license/source policy | CI tool | MIT or Apache-2.0 | dev approved |
+| `sha2` (RustCrypto) | file/journal digests and fingerprints | pure Rust | MIT or Apache-2.0 | approved 2026-07-13, locked at 0.11.0 |
+| `hmac` (RustCrypto) | per-stream resume capability derivation (docs/03 §16.1) | pure Rust | MIT or Apache-2.0 | approved 2026-07-13, locked at 0.13.0 |
+| `thiserror` | typed library errors (docs/14 §2.3) | zero-boilerplate error enums | MIT or Apache-2.0 | approved 2026-07-13, locked at 2.0.18 |
+| `async-trait` | dyn-compatible async traits matching docs/06 §11 and docs/15 §5/§8 signatures | proc-macro | MIT or Apache-2.0 | approved 2026-07-13, locked at 0.1.89 |
+| `windows` (microsoft/windows-rs) | Windows DPAPI (`CryptProtectData`/`CryptUnprotectData`) for `ResumeSecretStore`, `cfg(windows)` only | isolated adapter, one audited `unsafe` module in `otx-storage` | MIT or Apache-2.0 | approved 2026-07-13, locked at 0.62.2 |
+| `tempfile` | test-only temp directories for storage/journal tests | development only | MIT or Apache-2.0 | dev approved 2026-07-13, locked at 3.27.0 |
+| `zeroize` (RustCrypto) | zero resume-capability and decrypted-secret bytes on drop (`docs/05` §9) | pure Rust | MIT or Apache-2.0 | approved 2026-07-13, locked at 1.9.0 |
 
 ## 3. Prior-art repositories
 
