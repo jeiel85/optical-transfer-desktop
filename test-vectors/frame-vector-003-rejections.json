@@ -1,0 +1,69 @@
+{
+  "base": "frame-vector-002-key-confirm.json",
+  "description": "One-bit mutations that must be rejected by structural, CRC, or AEAD validation.",
+  "mutations": [
+    {
+      "expected": "reject",
+      "expected_stage": "structure",
+      "mutated_frame_hex": "4e545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000000000001000000000039003000000000a331c08c94c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40faff707b9da8",
+      "name": "magic-bit-flip",
+      "offset": 0
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "header-crc",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000001000001000000000039003000000000a331c08c94c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40faff707b9da8",
+      "name": "header-field-bit-flip",
+      "offset": 28
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "header-crc",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000000000001000000000039003000000000a231c08c94c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40faff707b9da8",
+      "name": "header-crc-bit-flip",
+      "offset": 44
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "frame-crc",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000000000001000000000039003000000000a331c08c95c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40faff707b9da8",
+      "name": "ciphertext-bit-flip",
+      "offset": 48
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "frame-crc",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000000000001000000000039003000000000a331c08c94c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40fafe707b9da8",
+      "name": "tag-bit-flip",
+      "offset": 104
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "frame-crc",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000000000001000000000039003000000000a331c08c94c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40faff707b9da9",
+      "name": "frame-crc-bit-flip",
+      "offset": 108
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "aead",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae000000000000000101000000003900300000000038948ce394c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40faff2f91645c",
+      "name": "aad-header-bit-flip-crc-repaired",
+      "offset": 32
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "aead",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000000000001000000000039003000000000a331c08c95c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40faff68d14fcc",
+      "name": "ciphertext-bit-flip-crc-repaired",
+      "offset": 48
+    },
+    {
+      "expected": "reject",
+      "expected_stage": "aead",
+      "mutated_frame_hex": "4f545831010003014b8f6f7ea3857b06f1eb94159bdfecae0000000000000001000000000039003000000000a331c08c94c6a5cda46d6519906d6b9a5142c02e824795e296b1ba50a3078a6817bcaf465e7590e2455a717094b4b99bcb53c106ad477b14c7ff40fafe077cad3e",
+      "name": "tag-bit-flip-crc-repaired",
+      "offset": 104
+    }
+  ]
+}

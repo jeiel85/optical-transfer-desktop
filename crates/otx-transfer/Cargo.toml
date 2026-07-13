@@ -1,0 +1,12 @@
+[package]
+name = "otx-transfer"
+description = "Batch offers, manifests, block scheduling, ACK handling, and completion."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

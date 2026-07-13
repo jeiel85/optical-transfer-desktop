@@ -1,0 +1,12 @@
+[package]
+name = "otx-cli"
+description = "Protocol and transfer diagnostic CLI. Implement subcommands in Goal 1."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

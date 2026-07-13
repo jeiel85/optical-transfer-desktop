@@ -1,0 +1,17 @@
+{
+  "aad_header_hex": "4f545831010005414b8f6f7ea3857b06f1eb94159bdfecae00000000000000020000000100190030000000000e6df5e6",
+  "binary_file": "keepalive-a-to-b-frame.bin",
+  "ciphertext_and_tag_hex": "40b4105cc991835c42d75c2b715f67c11c4b015b2deeb28f0a",
+  "description": "Encrypted priority KEEPALIVE with canonical CBOR payload.",
+  "frame_crc32_hex": "d5fafbc5",
+  "frame_hex": "4f545831010005414b8f6f7ea3857b06f1eb94159bdfecae00000000000000020000000100190030000000000e6df5e640b4105cc991835c42d75c2b715f67c11c4b015b2deeb28f0ad5fafbc5",
+  "frame_type": "KEEPALIVE",
+  "header_crc32_hex": "0e6df5e6",
+  "header_hex": "4f545831010005414b8f6f7ea3857b06f1eb94159bdfecae00000000000000020000000100190030000000000e6df5e6",
+  "nonce_hex": "266ac77d0000000000000002",
+  "payload_hex": "40b4105cc991835c42d75c2b715f67c11c4b015b2deeb28f0a",
+  "plaintext_hex": "a30107021930390501",
+  "sequence": 2,
+  "stream_id": 0,
+  "total_bytes": 77
+}

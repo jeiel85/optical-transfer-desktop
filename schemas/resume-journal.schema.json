@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/otx/resume-journal.schema.json",
+  "title": "OTX Resume Journal Logical Schema",
+  "description": "Reference schema for review. The production journal may use deterministic CBOR with equivalent constraints.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "journalId",
+    "createdAt",
+    "updatedAt",
+    "manifestHash",
+    "sourceFingerprint",
+    "partialFingerprint",
+    "verifiedBlocks",
+    "resumeCapabilityHash",
+    "resumeSecretRef"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "journalId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "manifestHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sourceFingerprint": {
+      "$ref": "#/$defs/fileFingerprint"
+    },
+    "partialFingerprint": {
+      "$ref": "#/$defs/fileFingerprint"
+    },
+    "verifiedBlocks": {
+      "type": "array",
+      "maxItems": 16777216,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      },
+      "uniqueItems": true
+    },
+    "resumeCapabilityHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "resumeSecretRef": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256,
+      "description": "Opaque reference to an OS-protected sender capability; null for receiver-side entries."
+    }
+  },
+  "$defs": {
+    "fileFingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "sampleHash"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modifiedUnixSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sampleHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

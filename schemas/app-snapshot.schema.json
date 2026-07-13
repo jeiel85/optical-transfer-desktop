@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/otx/app-snapshot.schema.json",
+  "title": "OTX App Snapshot DTO",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "revision", "appStatus", "camera", "session", "transfers"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "revision": { "type": "integer", "minimum": 0 },
+    "appStatus": { "type": "string", "enum": ["starting", "ready", "shutting-down", "failed"] },
+    "camera": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["state"],
+      "properties": {
+        "state": { "type": "string", "enum": ["closed", "opening", "streaming", "permission-denied", "failed"] }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["state"],
+      "properties": {
+        "state": { "type": "string", "enum": ["idle", "discovering", "awaiting-verification", "established", "suspended", "closing", "closed", "failed"] }
+      }
+    },
+    "transfers": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "direction", "state", "logicalBytes", "verifiedBytes"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 64 },
+          "direction": { "type": "string", "enum": ["sending", "receiving"] },
+          "state": { "type": "string" },
+          "logicalBytes": { "type": "integer", "minimum": 0 },
+          "verifiedBytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

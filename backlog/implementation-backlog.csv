@@ -1,0 +1,83 @@
+﻿id,goal,component,task,depends_on,deliverable,automated_gate,hardware_required
+G0-001,0,repository,Copy starter and design artifacts into clean repository,,Compiling repository skeleton,cargo check --workspace,no
+G0-002,0,toolchain,Verify and pin Rust/Node/pnpm/Tauri versions,G0-001,Toolchain and lockfiles,version commands + committed lockfiles,no
+G0-003,0,workspace,Create crate graph and workspace lints,G0-001,All core crates compile,clippy workspace,no
+G0-004,0,frontend,Generate Tauri 2 React TypeScript app,G0-002,Desktop window with version screen,pnpm lint/typecheck; tauri debug build,yes
+G0-005,0,security,Configure CSP and minimal Tauri capabilities,G0-004,No network/shell/generic fs frontend capability,configuration test/review,no
+G0-006,0,ci,Add Windows/Linux core CI,G0-003,Passing CI workflow,GitHub Actions,no
+G0-007,0,supply-chain,Configure cargo-deny and frontend audit,G0-002,License/source/advisory gates,cargo deny check,no
+G0-008,0,documentation,Select project license and notices policy,G0-001,LICENSE and policy docs,manual review,no
+G1-001,1,protocol,Implement 48-byte header encoder,G0-003,Byte-exact header serializer,unit/vector tests,no
+G1-002,1,protocol,Implement checked frame parser and CRC validation,G1-001,Typed parser errors,unit/property tests,no
+G1-003,1,protocol,Implement frame type and flag validation,G1-002,Unknown/optional policy,negative tests,no
+G1-004,1,serialization,Implement deterministic bounded HELLO CBOR,G1-002,Canonical HELLO bytes,vector tests,no
+G1-005,1,testkit,Implement seeded lossy virtual channel,G0-003,Drop/dup/corrupt/reorder/delay simulator,deterministic integration tests,no
+G1-006,1,testkit,Implement fake monotonic clock,G1-005,Timeout tests without wall delay,unit tests,no
+G1-007,1,fuzz,Add arbitrary-byte parser fuzz target,G1-002,No-panic parser corpus,CI fuzz duration,no
+G1-008,1,tools,Implement otx-cli frame and channel commands,G1-005,JSON/human diagnostics,CLI integration tests,no
+G2-001,2,codec,Integrate ZXing-C++ behind OpticalCodec,G1-002,QR encode/decode adapter,pristine image tests,no
+G2-002,2,codec,Define qr-safe/balanced/dense profiles,G2-001,Versioned profile table,payload self-test,yes
+G2-003,2,tools,Implement frame-lab PNG/sequence workflows,G2-001,Offline image laboratory,fixture tests,no
+G2-004,2,camera,Integrate Nokhwa behind CameraBackend,G0-003,Enumeration/open/close adapter,mock tests,yes
+G2-005,2,tools,Implement camera-probe,G2-004,Format/control compatibility report,CLI test,yes
+G2-006,2,pipeline,Implement bounded capture queue and stale drop,G2-004,Low-latency capture pipeline,queue tests,yes
+G2-007,2,pipeline,Implement ROI tracking and fallback search,G2-006,Adaptive decode search,recorded-frame tests,yes
+G2-008,2,display,Implement integer-pixel QR surface,G2-002,DPI-safe render path,pixel snapshot tests,yes
+G2-009,2,lab-link,Transfer incrementing counter one-way,G2-006;G2-008,One-way optical link metrics,10k frame run,yes
+G3-001,3,session,Implement simultaneous HELLO loop,G2-009,Symmetric discovery,virtual + hardware tests,yes
+G3-002,3,session,Implement deterministic role election,G3-001,Same A/B result at both peers,vector/property tests,no
+G3-003,3,session,Implement session ID/transcript scaffolding,G3-002,Deterministic provisional session,handshake vectors,no
+G3-004,3,protocol,Implement sequence allocation and replay bookkeeping,G3-003,Direction-specific control sequence,unit tests,no
+G3-005,3,scheduler,Implement priority control/bulk queues,G3-004,Bounded priority scheduler,starvation tests,no
+G3-006,3,control,Implement ACK/KEEPALIVE/FLOW,G3-005,Duplex control channel,virtual integration tests,yes
+G3-007,3,adaptation,Implement calibration and hysteresis controller,G3-006,Profile downgrade/upgrade behavior,simulation tests,yes
+G3-008,3,ui,Expose pairing and link snapshots,G3-006,Pairing/alignment UI,DTO/schema tests,yes
+G4-001,4,crypto,Implement X25519 and all-zero rejection,G3-003,Ephemeral shared secret,vector tests,no
+G4-002,4,crypto,Implement transcript-bound HKDF key schedule,G4-001,Directional keys/nonces,vector tests,no
+G4-003,4,crypto,Implement six-digit SAS,G4-002,Matching SAS display,vector tests,yes
+G4-004,4,crypto,Implement centralized nonce/sequence owner,G4-002,No caller-selected nonce,exhaustion tests,no
+G4-005,4,crypto,Implement AEAD seal/open with header AAD,G4-004,Authenticated frames,mutation tests,no
+G4-006,4,session,Implement encrypted KEY_CONFIRM state transition,G4-003;G4-005,Established only after both confirmations,integration tests,yes
+G4-007,4,security,Implement replay window after authentication,G4-005,Replay rejection without auth oracle,unit/property tests,no
+G4-008,4,privacy,Implement redaction and secret zeroization policy,G4-002,No secrets in logs/support data,log scanning tests,no
+G5-001,5,manifest,Implement batch offer and accepted file manifest,G4-006,Bounded validated metadata,schema/negative tests,no
+G5-002,5,sender,Implement streaming source reader and original digest,G5-001,Bounded source pipeline,fixture tests,no
+G5-003,5,sender,Implement direct symbol block scheduler,G5-002,Selective-repeat sender,virtual loss tests,no
+G5-004,5,receiver,Implement safe partial file preparation,G5-001,Controlled partial path,path corpus tests,no
+G5-005,5,receiver,Implement random-access bounded block writes,G5-004,Idempotent block storage,duplicate tests,no
+G5-006,5,ack,Implement ACK bitmap/block progress feedback,G5-003;G5-005,Efficient retransmission feedback,virtual tests,no
+G5-007,5,completion,Verify transformed/original digest and atomic commit,G5-005,Verified final file only,digest/disk failure tests,no
+G5-008,5,control,Implement pause/resume/cancel,G5-006,Idempotent transfer controls,state tests,yes
+G5-009,5,ui,Implement offer and verified progress UI,G5-001;G5-008,Accurate user flow,UI integration tests,yes
+G6-001,6,compression,Implement distributed compression sampling,G5-002,Compression decision report,compressibility fixtures,no
+G6-002,6,compression,Implement streaming zstd transform,G6-001,Transformed stream and digest,round-trip tests,no
+G6-003,6,fec,Implement RaptorQ adapter and parameter bounds,G5-003,FecFactory implementation,vector/bounds tests,no
+G6-004,6,fec,Implement systematic then repair scheduling,G6-003,Adaptive repair production,loss tests,no
+G6-005,6,receiver,Bound active FEC decoder memory,G6-003,Global decoder budget,stress tests,no
+G6-006,6,batch,Implement multiple file streams and partial acceptance,G5-001,Batch transfer,integration tests,yes
+G6-007,6,fairness,Implement simultaneous direction fairness,G6-004;G6-006,No direction starvation,bidirectional soak,yes
+G7-001,7,journal,Define versioned journal serializer,G5-007,Journal without traffic keys/raw capability,schema/vector tests,no
+G7-002,7,journal,Implement atomic checkpoint replacement,G7-001,Crash-safe journal update,fault injection,no
+G7-003,7,recovery,Discover and classify stale partials,G7-002,Safe recovery inventory,filesystem tests,no
+G7-004,7,resume,Implement fresh-session RESUME_OFFER/ACCEPT,G4-006;G7-003,Secure resume handshake,integration tests,yes
+G7-005,7,resume,Protect and verify resume capability/manifest/file fingerprints,G7-004,Modified data rejection,mutation tests,no
+G7-006,7,recovery,Implement verified-block reconciliation,G7-005,Resume from durable boundary,kill/restart tests,yes
+G8-001,8,ui,Implement all primary screens and navigation,G7-006,Complete product flow,UI acceptance,yes
+G8-002,8,i18n,Add Korean and English resources,G8-001,No hardcoded user text,resource lint,no
+G8-003,8,accessibility,Keyboard/focus/contrast/status audit,G8-001,Accessible core flow,automated/manual audit,yes
+G8-004,8,hardware,Handle busy/permission/shutter/unplug/reopen,G2-004,Actionable camera recovery,hardware matrix,yes
+G8-005,8,display,Certify 100/125/150/200% scaling,G2-008,Exact QR rendering records,pixel/hardware test,yes
+G8-006,8,power,Implement scoped display sleep suppression,G8-001,Restored OS state after session,lifecycle tests,yes
+G8-007,8,diagnostics,Implement previewable support bundle,G8-001,Redacted support archive,schema/privacy tests,no
+G8-008,8,certification,Run 100 pairing/transfer cycles,G8-004;G8-005,Certified baseline record,hardware soak,yes
+G9-001,9,packaging,Configure Windows installer/uninstaller,G8-008,Installable release artifact,clean VM test,yes
+G9-002,9,signing,Add signing procedure and verification,G9-001,Signed artifacts,signature check,no
+G9-003,9,compliance,Generate SBOM and third-party notices,G0-007,Reviewed compliance bundle,automated generation + review,no
+G9-004,9,privacy,Verify no unexpected network traffic,G9-001,Packet capture evidence,firewall/capture test,yes
+G9-005,9,security,Run fuzz/advisory/license/security release suite,G9-003,Release security report,all automated gates,no
+G9-006,9,reliability,Run optical soak and failure injection,G8-008,Release reliability report,hardware soak,yes
+G9-007,9,release,"Create checksums, checklist, rollback plan",G9-002;G9-005;G9-006,Release package,manual approval,no
+G10-001,10,research,Review libcimbar MPL/native dependency obligations,G9-007,Go/no-go license report,manual review,no
+G10-002,10,codec,Implement isolated high-speed codec adapter,G10-001,Negotiable codec plugin,unit/fuzz tests,yes
+G10-003,10,benchmark,Compare identical hardware against standard QR,G10-002,Reproducible benchmark report,hardware A/B test,yes
+G10-004,10,release,Ship only after material stable improvement,G10-003,Optional feature decision,full regression suite,yes

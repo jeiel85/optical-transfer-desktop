@@ -1,0 +1,10 @@
+{
+  "name": "optical-transfer-desktop-workspace",
+  "private": true,
+  "scripts": {
+    "lint": "pnpm --if-present --recursive lint",
+    "typecheck": "pnpm --if-present --recursive typecheck",
+    "test": "pnpm --if-present --recursive test",
+    "prepare:ui": "powershell -ExecutionPolicy Bypass -File scripts/prepare-tauri.ps1"
+  }
+}

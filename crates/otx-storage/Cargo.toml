@@ -1,0 +1,12 @@
+[package]
+name = "otx-storage"
+description = "Safe partial files, journals, digest verification, and atomic commit."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

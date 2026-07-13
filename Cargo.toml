@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/otx-protocol",
+  "crates/otx-session",
+  "crates/otx-transfer",
+  "crates/otx-crypto",
+  "crates/otx-codec",
+  "crates/otx-codec-qr",
+  "crates/otx-camera",
+  "crates/otx-fec",
+  "crates/otx-storage",
+  "crates/otx-observability",
+  "crates/otx-testkit",
+  "tools/otx-cli",
+  "tools/frame-lab",
+  "tools/camera-probe",
+]
+exclude = ["apps/desktop/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"
+nursery = "warn"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+# Add shared dependencies only during Goal 0 after checking current official versions
+# and updating docs/11_DEPENDENCY_LICENSE_MATRIX.md.
+[workspace.dependencies]

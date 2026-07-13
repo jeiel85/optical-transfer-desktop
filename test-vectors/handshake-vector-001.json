@@ -1,0 +1,21 @@
+{
+  "confirm_key_hex": "61a972006b408ccf5caaba64bcc62171c858eef86a366a544417caf589281026",
+  "description": "Deterministic OTX/1 role, key schedule, and SAS vector. Private keys are test-only.",
+  "hello_a_cbor_hex": "aa0150000102030405060708090a0b0c0d0e0f02582007a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7c038182010004821901011901020582000106820001071902000868566563746f7220410950a0a1a2a3a4a5a6a7a8a9aaabacadaeaf0a00",
+  "hello_b_cbor_hex": "aa0150101112131415161718191a1b1c1d1e1f0258205869aff450549732cbaaed5e5df9b30a6da31cb0e5742bad5ad4a1a768f1a67b038182010004821901011901020582000106820001071902000868566563746f7220420950b0b1b2b3b4b5b6b7b8b9babbbcbdbebf0a00",
+  "key_a_to_b_hex": "de49c65c935dba08a0d6b8b2e1b015a789e8bf7b6fafbf87ec5c9130d420b47d",
+  "key_b_to_a_hex": "381d05c33035a4e0e5be8b57fc883ab89db6937c655f6d1c3a0a6aae34df4d06",
+  "negotiated_capabilities_cbor_hex": "a6018201000219010103010401051902000600",
+  "nonce_prefix_a_to_b_hex": "266ac77d",
+  "nonce_prefix_b_to_a_hex": "9ef13335",
+  "private_a_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "private_b_hex": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+  "public_a_hex": "07a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7c",
+  "public_b_hex": "5869aff450549732cbaaed5e5df9b30a6da31cb0e5742bad5ad4a1a768f1a67b",
+  "resume_binding_key_hex": "a58de957e1517e802efe50ddb1a065407fa75a98c6ff70d1f6649c5536b3aca7",
+  "role_a": "endpoint-a",
+  "sas_decimal": "243811",
+  "session_id_hex": "4b8f6f7ea3857b06f1eb94159bdfecae",
+  "transcript_hash_hex": "94a7e007c51fa629efdf68bbf20ff668d19c1eb2fe0f5f1f3bf3fb3e9b65a56c",
+  "x25519_shared_secret_hex": "a84dc7c3c8f058b1b2dc4cd1e9b5dc0a7987f88b6a9564cde3391fc421159e77"
+}

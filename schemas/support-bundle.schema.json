@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/otx/support-bundle.schema.json",
+  "title": "Optical Transfer Support Bundle Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "createdAt", "app", "platform", "redaction", "files"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "protocolVersions"],
+      "properties": {
+        "version": { "type": "string", "maxLength": 64 },
+        "commit": { "type": ["string", "null"], "maxLength": 64 },
+        "protocolVersions": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "type": "string", "maxLength": 16 }
+        }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["os", "arch"],
+      "properties": {
+        "os": { "type": "string", "maxLength": 128 },
+        "osVersion": { "type": ["string", "null"], "maxLength": 128 },
+        "arch": { "type": "string", "maxLength": 32 },
+        "displayScalePercent": { "type": ["integer", "null"], "minimum": 50, "maximum": 500 }
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rawFramesIncluded", "fileContentsIncluded", "keysIncluded", "fullPathsIncluded"],
+      "properties": {
+        "rawFramesIncluded": { "const": false },
+        "fileContentsIncluded": { "const": false },
+        "keysIncluded": { "const": false },
+        "fullPathsIncluded": { "const": false }
+      }
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "sha256", "bytes", "purpose"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$", "maxLength": 128 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "purpose": { "type": "string", "maxLength": 256 }
+        }
+      }
+    }
+  }
+}

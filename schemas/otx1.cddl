@@ -1,0 +1,167 @@
+; OTX/1 deterministic CBOR payload schemas.
+; The binary fixed header, KEY_CONFIRM, DATA, and REPAIR layouts are specified in docs.
+
+u8 = 0..255
+u16 = 0..65535
+u32 = 0..4294967295
+u64 = 0..18446744073709551615
+uuid = bstr .size 16
+hash32 = bstr .size 32
+profile-id = u16
+
+hello = {
+  1: bstr .size 16,
+  2: bstr .size 32,
+  3: [1*16 [u8, u8]],
+  4: [1*64 profile-id],
+  5: [1*16 u16],
+  6: [1*16 u16],
+  7: 64..4096,
+  ? 8: tstr .size (0..64),
+  9: bstr .size 16,
+  10: u64,
+  ? 11: tstr .size (0..32)
+}
+
+hello-ack = {
+  1: hash32,
+  2: hash32,
+  3: uuid,
+  4: 0..1,
+  5: [u8, u8],
+  6: profile-id,
+  7: u16,
+  8: u16,
+  9: 64..4096,
+  10: u64,
+  11: bstr .size 16
+}
+
+negotiated-capabilities = {
+  1: [u8, u8],
+  2: profile-id,
+  3: u16,
+  4: u16,
+  5: 64..4096,
+  6: u64
+}
+
+calibrate = {
+  1: u32, 2: 0..3, 3: profile-id, 4: u16,
+  5: u16, 6: u16, 7: 0..1000,
+  8: u16, 9: u16, 10: u16,
+  11: 0..1000, 12: 0..1000, 13: 0..1000,
+  14: u32, 15: u32
+}
+
+keepalive = {
+  1: u32, 2: u64, ? 3: u32, ? 4: u64, 5: u32
+}
+
+caps-update = {
+  1: u32, 2: profile-id, 3: u32, 4: u16,
+  5: u16, 6: 0..4, 7: 0..2
+}
+
+batch-file-summary = {
+  1: uuid, 2: tstr .size (1..255), 3: u64,
+  ? 4: tstr .size (0..128), 5: u32
+}
+
+batch-offer = {
+  1: uuid, 2: 1..1024, 3: u64,
+  4: [1*1024 batch-file-summary],
+  ? 5: tstr .size (0..256), 6: u32
+}
+
+batch-decision = {
+  1: uuid, 2: 0..2, 3: 0..2,
+  ? 4: tstr .size (1..255), ? 5: u32
+}
+
+batch-accept = {
+  1: uuid, 2: [1*1024 batch-decision],
+  ? 3: u64, 4: u32
+}
+
+zstd-params = { 1: -5..19, 2: u64, 3: bool }
+raptorq-params = { 1: u64, 2: u16, 3: u8, 4: u16, 5: u8 }
+
+manifest = {
+  1: 1, 2: uuid, 3: uuid, 4: 1..4294967295,
+  5: tstr .size (1..255), 6: u64, 7: u64,
+  8: hash32, 9: hash32, 10: u16,
+  11: zstd-params / {},
+  12: u16,
+  13: raptorq-params / {},
+  14: u32, 15: u16, 16: u32, 17: u32,
+  ? 18: tstr .size (0..128), ? 19: int,
+  20: hash32, 21: hash32, 22: u32
+}
+
+link-report = {
+  1: u16, 2: u16, 3: 0..1000, 4: u32,
+  5: u16, 6: profile-id, 7: u16, 8: u32
+}
+
+active-block-report = {
+  1: u32, 2: u32, 3: 0..3, 4: u16,
+  ? 5: bstr .size (0..512)
+}
+
+stream-report = {
+  1: 1..4294967295, 2: u32,
+  3: [0*16 active-block-report], 4: u64, 5: u32
+}
+
+ack = {
+  1: u32, 2: u32, 3: link-report,
+  4: [0*64 stream-report]
+}
+
+flow = {
+  1: 0..7, 2: u32, 3: u32,
+  ? 4: u64, ? 5: profile-id, ? 6: u32,
+  ? 7: tstr .size (0..128)
+}
+
+fin = {
+  1: uuid, 2: hash32, 3: hash32, 4: hash32,
+  5: u64, 6: u64, 7: u64, 8: u32
+}
+
+fin-ack = {
+  1: uuid, 2: hash32, 3: 0..2,
+  ? 4: hash32, 5: u64, ? 6: u32, 7: u64
+}
+
+cancel = {
+  1: 0..2, 2: u32, ? 3: uuid, 4: u32, 5: bool
+}
+
+error-payload = {
+  1: u32, 2: 0..3, 3: u32,
+  ? 4: u32, 5: bool, ? 6: u32,
+  ? 7: tstr .size (0..64)
+}
+
+block-range = [u32, u32]
+
+resume-offer-entry = {
+  1: uuid, 2: uuid, 3: hash32, 4: bstr .size 32,
+  5: hash32, 6: u64, 7: [0*256 block-range],
+  8: u64, 9: 0..1
+}
+
+resume-offer = {
+  1: u32, 2: [1*64 resume-offer-entry], 3: u32
+}
+
+resume-decision = {
+  1: uuid, 2: 0..2, 3: [0*256 block-range],
+  4: u64, ? 5: u32
+}
+
+resume-accept = {
+  1: u32, 2: [1*64 resume-decision], 3: u32
+}

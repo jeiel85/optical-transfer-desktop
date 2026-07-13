@@ -1,0 +1,17 @@
+{
+  "aad_header_hex": "4f545831010020054b8f6f7ea3857b06f1eb94159bdfecae10203040000000030000000100300030000000003ac0cef9",
+  "binary_file": "data-a-to-b-frame.bin",
+  "ciphertext_and_tag_hex": "d6e900d5a8a47380612fac46318ccc76f09391efdda2b4a541c8daf015d7a54581f1dd94ae39ea48ae3563b673411dfc",
+  "description": "Encrypted DATA source symbol using the fixed binary DATA payload layout.",
+  "frame_crc32_hex": "41b0587f",
+  "frame_hex": "4f545831010020054b8f6f7ea3857b06f1eb94159bdfecae10203040000000030000000100300030000000003ac0cef9d6e900d5a8a47380612fac46318ccc76f09391efdda2b4a541c8daf015d7a54581f1dd94ae39ea48ae3563b673411dfc41b0587f",
+  "frame_type": "DATA",
+  "header_crc32_hex": "3ac0cef9",
+  "header_hex": "4f545831010020054b8f6f7ea3857b06f1eb94159bdfecae10203040000000030000000100300030000000003ac0cef9",
+  "nonce_hex": "266ac77d0000000000000003",
+  "payload_hex": "d6e900d5a8a47380612fac46318ccc76f09391efdda2b4a541c8daf015d7a54581f1dd94ae39ea48ae3563b673411dfc",
+  "plaintext_hex": "00000000000000000010000100000010000102030405060708090a0b0c0d0e0f",
+  "sequence": 3,
+  "stream_id": 270544960,
+  "total_bytes": 100
+}

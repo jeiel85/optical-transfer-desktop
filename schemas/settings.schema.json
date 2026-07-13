@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/otx/settings.schema.json",
+  "title": "Optical Transfer Desktop Settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "camera",
+    "optical",
+    "transfer",
+    "privacy"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preferredCameraId", "preferredWidth", "preferredHeight", "preferredFps"],
+      "properties": {
+        "preferredCameraId": { "type": ["string", "null"], "maxLength": 256 },
+        "preferredWidth": { "type": "integer", "minimum": 320, "maximum": 7680 },
+        "preferredHeight": { "type": "integer", "minimum": 240, "maximum": 4320 },
+        "preferredFps": { "type": "integer", "minimum": 1, "maximum": 120 }
+      }
+    },
+    "optical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preferredProfile", "allowAdaptiveUpgrade", "maximumBrightnessPercent"],
+      "properties": {
+        "preferredProfile": { "type": "string", "enum": ["auto", "qr-safe", "qr-balanced", "qr-dense"] },
+        "allowAdaptiveUpgrade": { "type": "boolean" },
+        "maximumBrightnessPercent": { "type": "integer", "minimum": 20, "maximum": 100 }
+      }
+    },
+    "transfer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultDestination", "collisionPolicy", "keepCancelledPartials", "sessionRetentionSeconds"],
+      "properties": {
+        "defaultDestination": { "type": ["string", "null"], "maxLength": 32767 },
+        "collisionPolicy": { "type": "string", "enum": ["rename", "reject", "replace-after-confirmation"] },
+        "keepCancelledPartials": { "type": "boolean" },
+        "sessionRetentionSeconds": { "type": "integer", "minimum": 15, "maximum": 600 }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagnosticLevel", "allowRawFrameCapture"],
+      "properties": {
+        "diagnosticLevel": { "type": "string", "enum": ["off", "errors", "standard", "verbose"] },
+        "allowRawFrameCapture": { "const": false }
+      }
+    }
+  }
+}
