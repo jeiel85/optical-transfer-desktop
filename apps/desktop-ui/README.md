@@ -1,4 +1,7 @@
-# Placeholder: desktop UI
+# Tauri + React + Typescript
 
-Generate the React + TypeScript UI from the official Tauri 2 template during Goal 0.
-Do not install a stale template from this design bundle.
+This template should help get you started developing with Tauri, React and Typescript in Vite.
+
+## Recommended IDE Setup
+
+- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)

@@ -2,6 +2,9 @@
   "name": "optical-transfer-desktop-workspace",
   "private": true,
   "scripts": {
+    "dev": "pnpm --filter desktop-shell tauri dev",
+    "build": "pnpm --filter desktop-shell tauri build",
+    "tauri": "pnpm --filter desktop-shell tauri",
     "lint": "pnpm --if-present --recursive lint",
     "typecheck": "pnpm --if-present --recursive typecheck",
     "test": "pnpm --if-present --recursive test",

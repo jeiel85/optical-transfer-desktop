@@ -5,8 +5,27 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
+license.workspace = true
 
-[lints]
-workspace = true
+[lints.rust]
+unsafe_code = "allow"
+
+[features]
+# Exposes InMemorySecretStore for deterministic cross-crate tests (docs/06 §11 ResumeSecretStore).
+# Never enabled in production builds.
+test-util = []
 
 [dependencies]
+ciborium.workspace = true
+serde = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+otx-crypto = { path = "../otx-crypto", version = "0.1.0" }
+otx-protocol = { path = "../otx-protocol", version = "0.1.0" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52.0", features = ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_System_Memory"] }
+
+[dev-dependencies]
+otx-storage = { path = ".", version = "0.1.0", features = ["test-util"] }

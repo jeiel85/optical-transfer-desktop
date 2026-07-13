@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://local.invalid/otx/resume-journal.schema.json",
   "title": "OTX Resume Journal Logical Schema",
-  "description": "Reference schema for review. The production journal may use deterministic CBOR with equivalent constraints.",
+  "description": "Reference schema for review. The production journal may use deterministic CBOR with equivalent constraints. The Rust implementation (crates/otx-storage TransferJournalV1) represents createdAt/updatedAt as i64 Unix-millisecond integers rather than this JSON reference's date-time strings, and adds a verifiedTransformedBytes u64 field required by RESUME_ACCEPT reconciliation (docs/19 section 20 key 4; docs/06 section 10 JournalFileEntry already specifies this field, which this flatter reference omits).",
   "type": "object",
   "additionalProperties": false,
   "required": [

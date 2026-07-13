@@ -5,8 +5,22 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+sha2.workspace = true
+otx-protocol = { path = "../otx-protocol" }
+thiserror.workspace = true
+otx-crypto = { path = "../otx-crypto" }
+zstd.workspace = true
+otx-fec = { path = "../otx-fec" }
+
+[dev-dependencies]
+otx-testkit = { path = "../otx-testkit" }
+otx-storage = { path = "../otx-storage", version = "0.1.0", features = ["test-util"] }
+rand.workspace = true
+rand_chacha.workspace = true
+uuid.workspace = true

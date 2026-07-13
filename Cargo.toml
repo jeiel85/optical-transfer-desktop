@@ -15,14 +15,15 @@ members = [
   "tools/otx-cli",
   "tools/frame-lab",
   "tools/camera-probe",
+  "apps/desktop/src-tauri",
 ]
-exclude = ["apps/desktop/src-tauri"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
+license = "MIT OR Apache-2.0"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -30,9 +31,9 @@ unreachable_pub = "warn"
 unused_must_use = "deny"
 
 [workspace.lints.clippy]
-all = "warn"
-pedantic = "warn"
-nursery = "warn"
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
@@ -42,3 +43,25 @@ unimplemented = "deny"
 # Add shared dependencies only during Goal 0 after checking current official versions
 # and updating docs/11_DEPENDENCY_LICENSE_MATRIX.md.
 [workspace.dependencies]
+ciborium = "0.2.2"
+crc32fast = "1.4.2"
+serde = { version = "1.0.218", features = ["derive"] }
+thiserror = "2.0.11"
+rand = "0.8.5"
+rand_chacha = "0.3.1"
+clap = { version = "4.5.23", features = ["derive"] }
+serde_json = "1.0.133"
+qrcodegen = "1.4.0"
+rqrr = "0.8.0"
+image = { version = "0.25.5", default-features = false, features = ["png", "jpeg"] }
+sha2 = "0.10.8"
+x25519-dalek = "2.0.1"
+chacha20poly1305 = "0.10.1"
+hkdf = "0.12.4"
+hmac = "0.12.1"
+zstd = "0.13.2"
+raptorq = "1.8.0"
+windows-sys = { version = "0.52.0", features = ["Win32_Security_Cryptography"] }
+zeroize = "1.9.0"
+subtle = "2.6.1"
+uuid = { version = "1.23.5", features = ["v4"] }

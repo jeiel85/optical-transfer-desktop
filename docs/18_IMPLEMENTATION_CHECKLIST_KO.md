@@ -223,17 +223,17 @@
 
 ## GOAL 7 — 종료 후 재개
 
-- [ ] journal format version과 migration 정책을 구현한다.
-- [ ] journal에는 세션 트래픽 키·ephemeral private key·raw resume capability·평문 파일 내용이 없다.
-- [ ] verified block만 checkpoint한다.
-- [ ] temp write → flush → atomic replace 순서를 사용한다.
-- [ ] 재시작 후 stale partial을 탐색하되 자동 삭제 범위를 제한한다.
-- [ ] 새 X25519 세션에서 resume offer를 수행한다.
-- [ ] 원래 세션에서 stream별 resume capability를 파생한다.
-- [ ] 송신측 capability는 Windows DPAPI 기반 `ResumeSecretStore`에 저장하고 journal에는 opaque reference와 hash만 둔다.
-- [ ] 새 SAS-confirmed session에서 capability hash·manifest hash·파일 fingerprint를 비교한다.
-- [ ] source/partial 변경 시 안전하게 거부하거나 처음부터 시작한다.
-- [ ] 각 atomic 지점 강제 종료 테스트를 수행한다.
+- [x] journal format version과 migration 정책을 구현한다. (`JOURNAL_FORMAT_VERSION`, `TransferJournalV1::from_cbor`가 알 수 없는 버전을 `UnsupportedJournalVersion`으로 거부)
+- [x] journal에는 세션 트래픽 키·ephemeral private key·raw resume capability·평문 파일 내용이 없다. (`resume_capability_hash` + opaque `resume_secret_ref`만 저장; 원문 capability는 `ResumeSecretStore`를 통해서만 존재)
+- [x] verified block만 checkpoint한다. (`verified_blocks: Vec<u32>`는 호출자가 명시적으로 검증한 블록만 전달)
+- [x] temp write → flush → atomic replace 순서를 사용한다. (`write_journal_atomic`; crash-before/after-rename 테스트로 검증)
+- [x] 재시작 후 stale partial을 탐색하되 자동 삭제 범위를 제한한다. (`discover_stale_transfers`/`cleanup_stale_transfer`; 소유 파일만 정확히 삭제, containment 검사, 무관 파일 보존 테스트)
+- [x] 새 X25519 세션에서 resume offer를 수행한다. (통합 테스트가 완전히 새로운 `establish_session_pair`로 재핸드셰이크 후 RESUME_OFFER 수행)
+- [x] 원래 세션에서 stream별 resume capability를 파생한다. (`derive_resume_capability`가 원 세션의 `resume_binding_key` 사용)
+- [x] 송신측 capability는 Windows DPAPI 기반 `ResumeSecretStore`에 저장하고 journal에는 opaque reference와 hash만 둔다. (`WindowsDpapiSecretStore`; 실제 DPAPI 라운드트립 테스트 통과)
+- [x] 새 SAS-confirmed session에서 capability hash·manifest hash·파일 fingerprint를 비교한다. (`reconcile_offer_entry`가 세 항목 모두 constant-time/직접 비교)
+- [x] source/partial 변경 시 안전하게 거부하거나 처음부터 시작한다. (source/partial 변조 시 `RestartZero` 결정, 통합 테스트로 검증)
+- [x] 각 atomic 지점 강제 종료 테스트를 수행한다. (journal 교체 지점의 crash-before/after-rename 테스트; DPAPI secret 파일 쓰기는 단일 쓰기로 원자적 교체가 아니며 중단 시 다음 읽기에서 안전하게 실패함 — 상세는 완료 보고 참고)
 
 ---
 

@@ -5,8 +5,16 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+otx-protocol = { path = "../../crates/otx-protocol" }
+otx-testkit = { path = "../../crates/otx-testkit" }
+image.workspace = true
+otx-codec-qr = { path = "../../crates/otx-codec-qr" }

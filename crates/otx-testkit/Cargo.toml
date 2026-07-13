@@ -5,8 +5,13 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+rand.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+otx-protocol = { path = "../otx-protocol" }

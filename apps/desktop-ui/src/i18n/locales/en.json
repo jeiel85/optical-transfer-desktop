@@ -1,0 +1,175 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "settings": "Settings",
+    "back": "Back",
+    "next": "Next",
+    "save": "Save",
+    "retry": "Retry",
+    "ok": "OK",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "bytes": "bytes",
+    "version": "Version"
+  },
+  "welcome": {
+    "title": "OTX Optical Transfer",
+    "subtitle": "Secure air-gapped file transfer via optical link",
+    "roleLabel": "Select role",
+    "roleSend": "Send files",
+    "roleReceive": "Receive files",
+    "cameraLabel": "Camera",
+    "cameraPlaceholder": "Select a camera...",
+    "destinationLabel": "Receive folder",
+    "destinationBrowse": "Browse",
+    "startPairing": "Start pairing",
+    "privacy": "All transfers are end-to-end encrypted. No network connection is used.",
+    "diagnostics": "Run camera diagnostics",
+    "noCameras": "No cameras found. Please connect a camera and retry."
+  },
+  "alignment": {
+    "title": "Aligning optical link",
+    "steps": {
+      "display": "Displaying pairing code",
+      "detect": "Detecting peer",
+      "negotiate": "Negotiating parameters",
+      "confirm": "Awaiting confirmation",
+      "done": "Link established"
+    },
+    "guidance": {
+      "display": "Point both screens toward each other. Each screen shows a pairing code.",
+      "detect": "Ensure your camera can clearly see the peer's screen.",
+      "negotiate": "Protocol parameters are being exchanged.",
+      "confirm": "Proceed to verify the security code.",
+      "done": "Optical link is active."
+    },
+    "cameraPreview": "Camera preview",
+    "cancel": "Cancel pairing"
+  },
+  "verification": {
+    "title": "Verify security code",
+    "instruction": "Both devices must show the same 6-digit verification code.",
+    "codeLabel": "Verification code",
+    "match": "The codes match on both devices",
+    "mismatch": "If the codes differ, cancel immediately — a third party may be present.",
+    "confirmBtn": "Codes match — confirm",
+    "cancelBtn": "Cancel — codes differ",
+    "warning": "Never confirm if codes do not match."
+  },
+  "sessionHome": {
+    "title": "Optical link active",
+    "peer": "Connected peer",
+    "verified": "Verified",
+    "sessionTimer": "Session time",
+    "linkQuality": "Optical link quality",
+    "sendFiles": "Send files",
+    "incoming": "Incoming offer",
+    "noTransfers": "No active transfers",
+    "disconnect": "Disconnect"
+  },
+  "batchReview": {
+    "title": "Incoming file offer",
+    "from": "From",
+    "files": "Files",
+    "totalSize": "Total size",
+    "destination": "Save to",
+    "destinationBrowse": "Change",
+    "collision": "If file exists",
+    "collisionAsk": "Ask each time",
+    "collisionRename": "Rename automatically",
+    "collisionReject": "Reject duplicate",
+    "diskSpace": "Available disk space",
+    "accept": "Accept all",
+    "reject": "Reject",
+    "insufficientSpace": "Insufficient disk space"
+  },
+  "transfer": {
+    "title": "Transfer in progress",
+    "sending": "Sending",
+    "receiving": "Receiving",
+    "paused": "Paused",
+    "completed": "Completed",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "verifiedBytes": "Verified",
+    "speed": "Speed",
+    "eta": "ETA",
+    "pause": "Pause",
+    "resume": "Resume",
+    "cancel": "Cancel transfer",
+    "linkPanel": "Link status"
+  },
+  "interruption": {
+    "title": "Optical link interrupted",
+    "instruction": "Reposition the devices so the screens are visible to the cameras.",
+    "countdown": "Auto-ending session in",
+    "endNow": "End session now",
+    "recovering": "Link recovering..."
+  },
+  "completion": {
+    "title": "Transfer complete",
+    "verified": "Verified and saved",
+    "hashLabel": "SHA-256 checksum",
+    "openFolder": "Open folder",
+    "senderNote": "The receiver has verified and saved all files.",
+    "newTransfer": "New transfer"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "code": "Error code",
+    "correlationId": "Correlation ID",
+    "diagnostics": "Export diagnostics",
+    "canRetry": "You can retry this operation.",
+    "cannotRetry": "This error cannot be automatically retried."
+  },
+  "settings": {
+    "title": "Settings",
+    "tabs": {
+      "general": "General",
+      "camera": "Camera",
+      "receive": "Receive Policy",
+      "privacy": "Privacy & Diagnostics",
+      "advanced": "Advanced"
+    },
+    "general": {
+      "destination": "Default receive folder",
+      "collision": "File collision policy",
+      "theme": "Theme",
+      "themeDark": "Dark",
+      "themeLight": "Light",
+      "themeSystem": "System",
+      "language": "Language",
+      "notifications": "Notifications"
+    },
+    "camera": {
+      "device": "Camera device",
+      "resolution": "Resolution & frame rate",
+      "test": "Run compatibility test"
+    },
+    "receive": {
+      "policy": "Receive policy",
+      "alwaysAsk": "Always ask before accepting",
+      "alwaysReject": "Reject all incoming offers"
+    },
+    "privacy": {
+      "logLevel": "Log level",
+      "exportLogs": "Export diagnostics bundle",
+      "clearPartials": "Clear partial transfers"
+    },
+    "advanced": {
+      "maxFileSize": "Maximum file size (MB)",
+      "idleTimeout": "Idle session timeout (seconds)",
+      "compression": "Enable Zstandard compression",
+      "fec": "Enable RaptorQ error correction"
+    }
+  },
+  "tray": {
+    "show": "Show OTX",
+    "quit": "Quit"
+  }
+}

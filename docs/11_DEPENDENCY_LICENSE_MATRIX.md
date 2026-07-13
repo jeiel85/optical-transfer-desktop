@@ -31,6 +31,8 @@ Copyleft or source-disclosure obligations require explicit review and isolation.
 | `tokio` | async orchestration | backend actors and I/O | MIT | approved |
 | `tracing` | structured logging | redacted local logs | MIT | approved |
 | `uuid` | batch/stream IDs | random UUIDs | verify locked version | approved after lock review |
+| `zeroize` (RustCrypto) | secret zeroization on drop | resume capability and other in-memory secret types | MIT or Apache-2.0 | approved (already transitively resolved via `x25519-dalek`/`chacha20poly1305`) |
+| `subtle` (RustCrypto) | constant-time comparison | resume capability hash verification | MIT or Apache-2.0 | approved (already transitively resolved via `x25519-dalek`/`chacha20poly1305`) |
 | `image` | image buffers/fixtures | QR/camera test and preview | verify locked graph | approved after lock review |
 | `proptest` | property testing | development only | verify locked version | dev approved |
 | `cargo-fuzz` / libFuzzer | fuzzing | development/CI | toolchain licenses | dev approved |
