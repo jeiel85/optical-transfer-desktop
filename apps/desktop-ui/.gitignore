@@ -1,0 +1,8 @@
+# The root .gitignore's /node_modules/ and /dist/ patterns are anchored to
+# the repo root and do not reach this nested npm package, so it needs its
+# own entries.
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/

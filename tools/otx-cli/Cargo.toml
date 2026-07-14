@@ -1,6 +1,6 @@
 [package]
 name = "otx-cli"
-description = "Protocol and transfer diagnostic CLI. Implement subcommands in Goal 1."
+description = "Protocol and transfer diagnostic CLI."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,3 +10,6 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-protocol = { path = "../../crates/otx-protocol", version = "0.1.0" }
+otx-testkit = { path = "../../crates/otx-testkit", version = "0.1.0" }
+clap.workspace = true

@@ -2,6 +2,10 @@
 
 //! Structured observability contracts with privacy-safe defaults.
 
+pub mod error;
+
+pub use error::{ErrorCode, PublicError, Recoverability, SuggestedAction};
+
 /// Link metrics that are safe to expose to the UI.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct LinkMetrics {

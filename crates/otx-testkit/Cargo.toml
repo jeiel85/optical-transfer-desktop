@@ -10,9 +10,12 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-protocol = { path = "../otx-protocol", version = "0.1.0" }
 otx-storage = { path = "../otx-storage", version = "0.1.0" }
 uuid.workspace = true
 async-trait.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
 tokio = { workspace = true, features = ["sync"] }
 
 [dev-dependencies]

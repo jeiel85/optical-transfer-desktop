@@ -31,26 +31,66 @@ pub fn journal_path_for(dir: &Path, stream_uuid: StreamUuid) -> PathBuf {
     dir.join(format!("{JOURNAL_PREFIX}{stream_uuid}"))
 }
 
+/// Maximum leaf name length in bytes (`docs/19_PAYLOAD_SCHEMAS.md` §9: sanitized display names
+/// are bounded to 255 UTF-8 bytes).
+const MAX_NAME_BYTES: usize = 255;
+
+/// Windows reserved device names, compared case-insensitively against the name's stem (the part
+/// before its first `.`), per `docs/05_SECURITY_THREAT_MODEL.md` §8.1: "Windows reserved device
+/// names" must be rejected even with an extension (`CON.txt` is still reserved).
+const WINDOWS_RESERVED_STEMS: [&str; 22] = [
+    "CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8",
+    "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+];
+
 /// Rejects a name that is not a single, safe path component.
 ///
-/// This is a minimal defensive boundary check, not the full filename sanitizer
-/// (`docs/08_IMPLEMENTATION_GOALS.md` Goal 5: Windows reserved device names, trailing dot/space
-/// normalization, alternate-data-stream separators). It exists so this crate never builds a path
-/// from an unchecked name.
+/// `docs/05_SECURITY_THREAT_MODEL.md` §8.1: path traversal, absolute paths, drive/UNC prefixes,
+/// Windows reserved device names, unsafe trailing dots/spaces, control characters,
+/// alternate-data-stream separators, empty names, and names exceeding the configured byte limit.
+/// It exists so this crate never builds a path from an unchecked name.
 ///
 /// # Errors
 ///
-/// Returns [`StorageError::UnsafeName`] if `name` is empty, `.`/`..`, contains a path separator or
-/// NUL byte, or is not exactly one path component.
+/// Returns [`StorageError::UnsafeName`] naming the first violated rule.
 pub fn validate_leaf_filename(name: &str) -> Result<(), StorageError> {
     if name.is_empty() || name == "." || name == ".." {
         return Err(StorageError::UnsafeName {
             reason: "name is empty or a directory reference",
         });
     }
-    if name.contains(['/', '\\']) || name.contains('\0') {
+    if name.len() > MAX_NAME_BYTES {
         return Err(StorageError::UnsafeName {
-            reason: "name contains a path separator or NUL byte",
+            reason: "name exceeds the configured byte limit",
+        });
+    }
+    if name.contains(['/', '\\']) {
+        return Err(StorageError::UnsafeName {
+            reason: "name contains a path separator",
+        });
+    }
+    if name.contains(':') {
+        return Err(StorageError::UnsafeName {
+            reason: "name contains a drive-letter or alternate-data-stream separator",
+        });
+    }
+    if name.chars().any(char::is_control) {
+        return Err(StorageError::UnsafeName {
+            reason: "name contains a control character",
+        });
+    }
+    if name.ends_with('.') || name.ends_with(' ') {
+        return Err(StorageError::UnsafeName {
+            reason: "name has an unsafe trailing dot or space",
+        });
+    }
+    let stem = name.split('.').next().unwrap_or(name);
+    if WINDOWS_RESERVED_STEMS
+        .iter()
+        .any(|reserved| stem.eq_ignore_ascii_case(reserved))
+    {
+        return Err(StorageError::UnsafeName {
+            reason: "name is a Windows reserved device name",
         });
     }
     if Path::new(name).components().count() != 1 {
@@ -337,7 +377,10 @@ impl ReceiveStorage for FilesystemReceiveStorage {
 
 /// Streams `path` in bounded-size chunks and returns `(SHA-256, length)` without buffering the
 /// whole file in memory (`docs/14_CODING_STANDARDS.md` §11).
-async fn sha256_file(path: &Path) -> Result<([u8; 32], u64), StorageError> {
+///
+/// # Errors
+/// Returns [`StorageError::Io`] if the file cannot be opened or read.
+pub async fn sha256_file(path: &Path) -> Result<([u8; 32], u64), StorageError> {
     let mut file = tokio::fs::File::open(path)
         .await
         .map_err(|source| io_err("open for digest", path, source))?;
@@ -554,6 +597,74 @@ mod tests {
             );
         }
         assert!(validate_leaf_filename("ok-name.bin").is_ok());
+    }
+
+    /// `docs/05_SECURITY_THREAT_MODEL.md` §8.1 adversarial corpus: every category of unsafe name
+    /// that section names must be rejected (`docs/08_IMPLEMENTATION_GOALS.md` Goal 5 exit gate:
+    /// "path traversal corpus is rejected").
+    #[test]
+    fn path_traversal_and_unsafe_name_corpus_is_rejected() {
+        let bad_names = [
+            // `..` path components and traversal.
+            "..",
+            "../secret",
+            "..\\secret",
+            "a/../b",
+            "....//....//etc/passwd",
+            // Absolute paths, drive prefixes, and UNC roots.
+            "/etc/passwd",
+            "\\Windows\\System32",
+            "C:\\Windows\\System32",
+            "C:file.txt",
+            "\\\\server\\share\\file.txt",
+            // Windows reserved device names, with and without an extension, case-insensitive.
+            "CON",
+            "con",
+            "CON.txt",
+            "PRN",
+            "AUX",
+            "NUL",
+            "COM1",
+            "com3.log",
+            "LPT1",
+            "lpt9.bin",
+            // Trailing dots/spaces.
+            "trailing-dot.",
+            "trailing-space ",
+            "name..",
+            // Control characters.
+            "bad\0name",
+            "bad\u{7}name",
+            "line\nbreak",
+            // Alternate-data-stream separators / drive-letter colon.
+            "name.txt:hidden",
+            "name.txt:hidden:$DATA",
+            // Empty and directory references.
+            "",
+            ".",
+            "..",
+            // Over-length name.
+            &"a".repeat(256),
+        ];
+        for name in bad_names {
+            assert!(
+                validate_leaf_filename(name).is_err(),
+                "expected {name:?} to be rejected"
+            );
+        }
+
+        let good_names = [
+            "ok-name.bin",
+            "report.final.csv",
+            "photo_2026-07-14.jpg",
+            &"a".repeat(255),
+        ];
+        for name in good_names {
+            assert!(
+                validate_leaf_filename(name).is_ok(),
+                "expected {name:?} to be accepted"
+            );
+        }
     }
 
     #[tokio::test]

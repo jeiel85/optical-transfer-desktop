@@ -10,3 +10,5 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-codec = { path = "../otx-codec", version = "0.1.0" }
+zxing-cpp = { workspace = true, features = ["bundled"] }

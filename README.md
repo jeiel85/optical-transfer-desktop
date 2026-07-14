@@ -61,6 +61,7 @@ Read the documents in this order:
 | 18 | `docs/17_SOURCE_VERIFICATION.md` | Verified upstream sources and assumptions |
 | 19 | `docs/18_IMPLEMENTATION_CHECKLIST_KO.md` | Korean ticket-level implementation checklist |
 | 20 | `docs/19_PAYLOAD_SCHEMAS.md` | Exact frame-payload CBOR/binary schemas and enum registries |
+| 21 | `docs/20_USER_SUPPORT_GUIDE.md` | End-user pairing/transfer walkthrough and error-code reference |
 
 Architecture decisions are under `docs/adr/`. Starter files are under `starter/`.
 

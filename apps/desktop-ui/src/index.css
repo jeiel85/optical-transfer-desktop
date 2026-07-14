@@ -1,0 +1,168 @@
+/*
+ * Shared styles for the OTX desktop UI scaffold.
+ *
+ * Layout rule (docs/07 §10, "at least 30% text expansion"): every content
+ * container in this file and in component-local CSS uses flex/grid with
+ * relative units (rem/ch/fr/%), never a fixed pixel width on a text
+ * container, so Korean or a longer future translation can grow a label by
+ * 30%+ without clipping or overlap. This is a structural choice; it has not
+ * been verified with visual regression/screenshot tooling in this scaffold.
+ */
+
+:root {
+  color-scheme: light dark;
+  --otx-bg: #ffffff;
+  --otx-bg-raised: #f4f5f7;
+  --otx-fg: #1a1d21;
+  --otx-fg-muted: #565c66;
+  --otx-border: #d3d7dd;
+  --otx-accent: #2657cf;
+  --otx-accent-fg: #ffffff;
+  --otx-danger: #b3261e;
+  --otx-danger-bg: #fdecea;
+  --otx-success: #1e6b3c;
+  --otx-success-bg: #e8f5ec;
+  --otx-focus-ring: #2657cf;
+  --otx-radius: 0.5rem;
+  --otx-space-1: 0.25rem;
+  --otx-space-2: 0.5rem;
+  --otx-space-3: 0.75rem;
+  --otx-space-4: 1rem;
+  --otx-space-6: 1.5rem;
+  --otx-space-8: 2rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --otx-bg: #16181c;
+    --otx-bg-raised: #1f2227;
+    --otx-fg: #eef0f3;
+    --otx-fg-muted: #a7adb8;
+    --otx-border: #3a3f47;
+    --otx-accent: #7ea1ff;
+    --otx-accent-fg: #0c1730;
+    --otx-danger: #ff8a80;
+    --otx-danger-bg: #3a1613;
+    --otx-success: #7fd8a0;
+    --otx-success-bg: #10281a;
+    --otx-focus-ring: #7ea1ff;
+  }
+}
+
+/* Manual theme override from Settings > General > Theme, independent of the OS preference. */
+:root[data-otx-theme='light'] {
+  --otx-bg: #ffffff;
+  --otx-bg-raised: #f4f5f7;
+  --otx-fg: #1a1d21;
+  --otx-fg-muted: #565c66;
+  --otx-border: #d3d7dd;
+  --otx-accent: #2657cf;
+  --otx-accent-fg: #ffffff;
+  --otx-focus-ring: #2657cf;
+}
+:root[data-otx-theme='dark'] {
+  --otx-bg: #16181c;
+  --otx-bg-raised: #1f2227;
+  --otx-fg: #eef0f3;
+  --otx-fg-muted: #a7adb8;
+  --otx-border: #3a3f47;
+  --otx-accent: #7ea1ff;
+  --otx-accent-fg: #0c1730;
+  --otx-focus-ring: #7ea1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 68.75rem; /* 1100 logical px, docs/07 §2 minimum supported window */
+  min-height: 45rem; /* 720 logical px */
+  background: var(--otx-bg);
+  color: var(--otx-fg);
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Never rely on color alone: every interactive element also gets a visible
+ * outline on keyboard focus, sized generously enough to survive forced-colors
+ * mode and high-contrast themes (docs/07 §5). */
+:focus-visible {
+  outline: 0.1875rem solid var(--otx-focus-ring);
+  outline-offset: 0.125rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Animations outside the QR area must respect reduced motion (docs/07 §5).
+ * The QR presentation canvas never uses this class: symbols are swapped
+ * instantly with no transition, by design. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-safe-transition {
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+a {
+  color: var(--otx-accent);
+}
+
+fieldset {
+  border: 1px solid var(--otx-border);
+  border-radius: var(--otx-radius);
+  padding: var(--otx-space-4);
+}
+
+legend {
+  padding: 0 var(--otx-space-2);
+  font-weight: 600;
+}

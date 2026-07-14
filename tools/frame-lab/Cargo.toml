@@ -1,6 +1,6 @@
 [package]
 name = "frame-lab"
-description = "Generate and decode optical frame fixtures. Implement in Goal 2."
+description = "Generate and decode optical frame fixtures."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,3 +10,11 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-codec = { path = "../../crates/otx-codec", version = "0.1.0" }
+otx-codec-qr = { path = "../../crates/otx-codec-qr", version = "0.1.0" }
+otx-protocol = { path = "../../crates/otx-protocol", version = "0.1.0" }
+clap.workspace = true
+image.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

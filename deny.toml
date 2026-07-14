@@ -1,5 +1,17 @@
 [advisories]
 yanked = "deny"
+ignore = [
+  # Unmaintained (not a vulnerability), pulled in transitively by nokhwa and zxing-cpp, both
+  # already isolated behind their own adapter crates (otx-camera, otx-codec-qr) per
+  # docs/11_DEPENDENCY_LICENSE_MATRIX.md. No safe upgrade exists per the advisory itself; removing
+  # it would require nokhwa/zxing-cpp upstream to stop depending on it.
+  { id = "RUSTSEC-2024-0436", reason = "transitive proc-macro helper (paste) via nokhwa/zxing-cpp; unmaintained, not a vulnerability, no upgrade available" },
+  # Unmaintained (not a vulnerability), pulled in only by minifb's wasm32 target dependency on
+  # `web-time`'s predecessor; confirmed via `cargo tree --target x86_64-pc-windows-msvc` to be
+  # absent from this project's actual (Windows-only) build graph. `tools/otx-transfer-demo` is the
+  # sole consumer of minifb (dev/demo tool, see docs/11_DEPENDENCY_LICENSE_MATRIX.md).
+  { id = "RUSTSEC-2024-0384", reason = "transitive wasm32-only dependency (instant) via minifb; not present in this project's actual Windows build graph, unmaintained, not a vulnerability" },
+]
 
 [bans]
 multiple-versions = "warn"

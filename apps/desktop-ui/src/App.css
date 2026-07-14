@@ -1,0 +1,501 @@
+/*
+ * Component-level layout styles. Every width here is `fr`/`%`/`ch`/`rem` —
+ * no fixed pixel widths on text containers — so translated strings can grow
+ * at least 30% without truncation (docs/07 §10).
+ */
+
+.otx-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  gap: var(--otx-space-4);
+}
+
+/* ---- header (docs/07 §2) ---- */
+
+.otx-app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--otx-space-4);
+  padding: var(--otx-space-3) var(--otx-space-6);
+  border-bottom: 1px solid var(--otx-border);
+  background: var(--otx-bg-raised);
+}
+
+.otx-app-header__title {
+  font-weight: 700;
+  flex: 0 1 auto;
+}
+
+.otx-app-header__status {
+  flex: 1 1 auto;
+  color: var(--otx-fg-muted);
+}
+
+/* ---- scaffold-only preview navigation ---- */
+
+.otx-scaffold-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--otx-space-4);
+  padding: var(--otx-space-2) var(--otx-space-6);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--otx-bg-raised),
+    var(--otx-bg-raised) 0.625rem,
+    var(--otx-bg) 0.625rem,
+    var(--otx-bg) 1.25rem
+  );
+  border-bottom: 1px dashed var(--otx-border);
+  font-size: 0.875rem;
+}
+
+.otx-scaffold-nav__heading {
+  margin: 0;
+  font-weight: 600;
+  color: var(--otx-fg-muted);
+}
+
+.otx-scaffold-nav__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--otx-space-4);
+}
+
+.otx-scaffold-nav__field {
+  display: flex;
+  align-items: center;
+  gap: var(--otx-space-2);
+}
+
+.otx-app__main {
+  flex: 1 1 auto;
+  padding: 0 var(--otx-space-6) var(--otx-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-4);
+}
+
+/* ---- generic screen/panel/form primitives ---- */
+
+.otx-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-4);
+  max-width: 75ch;
+}
+
+.otx-panel {
+  border: 1px solid var(--otx-border);
+  border-radius: var(--otx-radius);
+  padding: var(--otx-space-4);
+  background: var(--otx-bg-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-2);
+}
+
+.otx-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-1);
+  max-width: 40rem;
+}
+
+.otx-form-field label {
+  font-weight: 600;
+}
+
+.otx-form-field input[type='text'],
+.otx-form-field input[type='number'],
+.otx-form-field select {
+  padding: var(--otx-space-2);
+  border: 1px solid var(--otx-border);
+  border-radius: var(--otx-radius);
+  background: var(--otx-bg);
+  color: var(--otx-fg);
+  width: 100%;
+}
+
+.otx-form-field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--otx-space-2);
+}
+
+.otx-form-field--checkbox label {
+  font-weight: 400;
+}
+
+.otx-definition-list {
+  display: grid;
+  grid-template-columns: minmax(10rem, max-content) 1fr;
+  column-gap: var(--otx-space-4);
+  row-gap: var(--otx-space-2);
+}
+
+.otx-definition-list > div {
+  display: contents;
+}
+
+.otx-definition-list dt {
+  font-weight: 600;
+  color: var(--otx-fg-muted);
+}
+
+.otx-definition-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.otx-settings-notice {
+  color: var(--otx-fg-muted);
+  font-size: 0.9em;
+}
+
+/* ---- buttons ---- */
+
+.otx-button {
+  border-radius: var(--otx-radius);
+  border: 1px solid transparent;
+  padding: var(--otx-space-2) var(--otx-space-4);
+  font-weight: 600;
+}
+
+.otx-button--primary {
+  background: var(--otx-accent);
+  color: var(--otx-accent-fg);
+}
+
+.otx-button--secondary {
+  background: transparent;
+  border-color: var(--otx-border);
+  color: var(--otx-fg);
+}
+
+.otx-button--ghost {
+  background: transparent;
+  color: var(--otx-fg);
+}
+
+.otx-button--link {
+  background: none;
+  border: none;
+  padding: var(--otx-space-1) 0;
+  color: var(--otx-accent);
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+.otx-button--danger-ghost {
+  background: transparent;
+  border-color: var(--otx-danger);
+  color: var(--otx-danger);
+}
+
+/* ---- footer action bar (docs/07 §2) ---- */
+
+.otx-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--otx-space-3);
+  padding-top: var(--otx-space-3);
+  border-top: 1px solid var(--otx-border);
+}
+
+.otx-action-bar__group {
+  display: flex;
+  gap: var(--otx-space-2);
+  flex-wrap: wrap;
+}
+
+.otx-action-bar__group--diagnostics {
+  margin-left: auto;
+}
+
+/* ---- two-column stage (docs/07 §2, alignment/transfer) ---- */
+
+.otx-two-column-stage {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(16rem, 1fr);
+  gap: var(--otx-space-6);
+  align-items: start;
+}
+
+@media (max-width: 60rem) {
+  .otx-two-column-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.otx-two-column-stage__left,
+.otx-two-column-stage__right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-3);
+  min-width: 0;
+}
+
+/* ---- QR canvas ---- */
+
+.otx-qr-canvas {
+  display: block;
+  margin: 0 auto;
+  /* Intentionally no transition/animation: symbols are swapped instantly
+     per docs/07 §6, and this area is exempt from reduced-motion styling
+     because it never animates in the first place. */
+}
+
+/* ---- camera preview ---- */
+
+.otx-camera-preview {
+  margin: 0;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border: 1px solid var(--otx-border);
+  border-radius: var(--otx-radius);
+  background: var(--otx-bg-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.otx-camera-preview__placeholder {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.otx-camera-preview__guide {
+  position: absolute;
+  inset: 12%;
+  border: 0.1875rem dashed var(--otx-accent);
+  border-radius: var(--otx-radius);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: var(--otx-space-2);
+}
+
+.otx-camera-preview__guide-label {
+  background: var(--otx-bg);
+  padding: var(--otx-space-1) var(--otx-space-2);
+  border-radius: var(--otx-radius);
+  font-size: 0.85em;
+}
+
+/* ---- verification code (docs/07 §3.3, §5) ---- */
+
+.otx-verification-code {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.otx-verification-code__gap {
+  display: inline-block;
+  width: 1ch;
+}
+
+/* ---- transfer list / rows / progress ---- */
+
+.otx-transfer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-4);
+}
+
+.otx-transfer-row {
+  border: 1px solid var(--otx-border);
+  border-radius: var(--otx-radius);
+  padding: var(--otx-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-2);
+}
+
+.otx-transfer-row__heading {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--otx-space-2);
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+.otx-transfer-row__stats {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--otx-space-2);
+  color: var(--otx-fg-muted);
+  flex-wrap: wrap;
+}
+
+.otx-transfer-row__actions {
+  display: flex;
+  gap: var(--otx-space-2);
+}
+
+.otx-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-1);
+}
+
+.otx-progress__track {
+  display: flex;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--otx-border);
+  overflow: hidden;
+}
+
+.otx-progress__segment {
+  height: 100%;
+}
+
+.otx-progress__segment--verified {
+  background: var(--otx-success);
+}
+
+.otx-progress__segment--received {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--otx-accent) 0,
+    var(--otx-accent) 0.2rem,
+    transparent 0.2rem,
+    transparent 0.4rem
+  );
+  background-color: color-mix(in srgb, var(--otx-accent) 35%, transparent);
+}
+
+.otx-progress__segment--finalizing {
+  flex: 1 1 auto;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--otx-fg-muted) 0,
+    var(--otx-fg-muted) 0.15rem,
+    transparent 0.15rem,
+    transparent 0.3rem
+  );
+}
+
+.otx-progress__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--otx-space-4);
+  flex-wrap: wrap;
+  font-size: 0.8em;
+  color: var(--otx-fg-muted);
+}
+
+.otx-progress__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--otx-space-1);
+}
+
+/* ---- badges (session home) ---- */
+
+.otx-session-home-screen__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--otx-space-3);
+  align-items: center;
+}
+
+.otx-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--otx-space-1) var(--otx-space-3);
+  border-radius: 999px;
+  border: 1px solid var(--otx-border);
+  font-size: 0.85em;
+}
+
+.otx-badge--verified {
+  border-color: var(--otx-success);
+  color: var(--otx-success);
+}
+
+/* ---- link interruption overlay (docs/07 §3.7) ---- */
+
+.otx-overlay {
+  border: 0.125rem solid var(--otx-danger);
+  border-radius: var(--otx-radius);
+  padding: var(--otx-space-6);
+  background: var(--otx-danger-bg);
+}
+
+.otx-link-interruption-screen__tips {
+  padding-inline-start: 1.25em;
+}
+
+/* ---- settings tabs ---- */
+
+.otx-settings-screen__tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--otx-space-2);
+  border-bottom: 1px solid var(--otx-border);
+}
+
+.otx-tab {
+  background: none;
+  border: none;
+  border-bottom: 0.1875rem solid transparent;
+  padding: var(--otx-space-2) var(--otx-space-3);
+  color: var(--otx-fg-muted);
+}
+
+.otx-tab--active {
+  color: var(--otx-fg);
+  border-bottom-color: var(--otx-accent);
+  font-weight: 600;
+}
+
+.otx-settings-screen__panel {
+  padding-top: var(--otx-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--otx-space-3);
+}
+
+.otx-settings-screen__button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--otx-space-2);
+}
+
+/* ---- misc screen tweaks ---- */
+
+.otx-welcome-screen__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--otx-space-4);
+  flex-wrap: wrap;
+}
+
+.otx-welcome-screen__validation {
+  color: var(--otx-danger);
+}
+
+.otx-completion-screen__hash {
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.otx-error-screen {
+  border-left: 0.25rem solid var(--otx-danger);
+  padding-left: var(--otx-space-4);
+}

@@ -9,12 +9,14 @@ members = [
   "crates/otx-codec-qr",
   "crates/otx-camera",
   "crates/otx-fec",
+  "crates/otx-platform",
   "crates/otx-storage",
   "crates/otx-observability",
   "crates/otx-testkit",
   "tools/otx-cli",
   "tools/frame-lab",
   "tools/camera-probe",
+  "tools/otx-transfer-demo",
 ]
 exclude = ["apps/desktop/src-tauri"]
 
@@ -60,3 +62,18 @@ tokio = { version = "1.52", default-features = false }
 tempfile = "3.27"
 windows = { version = "0.62", default-features = false }
 zeroize = { version = "1.9", default-features = false }
+crc32fast = "1.5"
+rand = "0.10"
+rand_chacha = "0.10"
+proptest = "1.11"
+clap = { version = "4.6", features = ["derive"] }
+serde_json = "1.0"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif"] }
+zxing-cpp = "0.5.2"
+nokhwa = { version = "0.10.11", default-features = false, features = ["input-msmf", "camera-sync-impl"] }
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+x25519-dalek = { version = "3.0", default-features = false, features = ["zeroize", "static_secrets"] }
+hkdf = { version = "0.13", default-features = false }
+raptorq = "2.0.1"
+zstd = "0.13"
+minifb = "0.28.0"

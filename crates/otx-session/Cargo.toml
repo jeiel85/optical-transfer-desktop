@@ -10,3 +10,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-protocol = { path = "../otx-protocol", version = "0.1.0" }
+otx-crypto = { path = "../otx-crypto", version = "0.1.0" }
+sha2.workspace = true
+thiserror.workspace = true

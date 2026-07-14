@@ -12,3 +12,10 @@ workspace = true
 [dependencies]
 uuid.workspace = true
 serde.workspace = true
+crc32fast.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+serde_json.workspace = true

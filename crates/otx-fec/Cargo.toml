@@ -10,3 +10,8 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+raptorq.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
