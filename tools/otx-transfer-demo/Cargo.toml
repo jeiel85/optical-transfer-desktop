@@ -1,0 +1,29 @@
+[package]
+name = "otx-transfer-demo"
+description = "Minimal real end-to-end OTX transfer, control plane over a named pipe and (optionally) a real camera+QR optical data plane."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+otx-camera = { path = "../../crates/otx-camera", version = "0.1.0" }
+otx-codec = { path = "../../crates/otx-codec", version = "0.1.0" }
+otx-codec-qr = { path = "../../crates/otx-codec-qr", version = "0.1.0" }
+otx-crypto = { path = "../../crates/otx-crypto", version = "0.1.0" }
+otx-fec = { path = "../../crates/otx-fec", version = "0.1.0" }
+otx-protocol = { path = "../../crates/otx-protocol", version = "0.1.0" }
+otx-session = { path = "../../crates/otx-session", version = "0.1.0" }
+otx-storage = { path = "../../crates/otx-storage", version = "0.1.0" }
+otx-transfer = { path = "../../crates/otx-transfer", version = "0.1.0" }
+clap.workspace = true
+image.workspace = true
+minifb.workspace = true
+rand.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "io-util", "fs", "time"] }
+uuid.workspace = true
