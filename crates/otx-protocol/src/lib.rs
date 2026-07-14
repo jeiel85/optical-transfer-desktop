@@ -2,6 +2,42 @@
 
 //! OTX/1 binary protocol types.
 
+pub mod ack;
+pub mod batch_accept;
+pub mod batch_offer;
+pub mod calibrate;
+pub mod caps_update;
+pub mod cbor;
+pub mod data_symbol;
+pub mod fin;
+pub mod fin_ack;
+pub mod flow;
+pub mod frame;
+pub mod hello;
+pub mod hello_ack;
+pub mod keepalive;
+pub mod manifest;
+
+pub use ack::{AckError, AckPayload, ActiveBlockReport, LinkReport, StreamReport};
+pub use batch_accept::{
+    BatchAcceptError, BatchAcceptPayload, CollisionPolicy, FileDecision, OfferDecision,
+};
+pub use batch_offer::{BatchOfferError, BatchOfferPayload, FileSummary};
+pub use calibrate::{CalibrateError, CalibratePayload, CalibrationPhase};
+pub use caps_update::{CapsUpdateError, CapsUpdatePayload, CapsUpdateReason, CapsUpdateResponse};
+pub use data_symbol::{DataSymbolError, DataSymbolPayload, FEC_SCHEME_NONE, FEC_SCHEME_RAPTORQ};
+pub use fin::{FinError, FinPayload};
+pub use fin_ack::{CompletionStatus, FinAckError, FinAckPayload};
+pub use flow::{FlowError, FlowOperation, FlowPayload};
+pub use frame::{
+    FrameCodec, FrameError, FrameFlags, FrameHeader, FrameLimits, IntegrityStatus, Otx1FrameCodec,
+    OutboundFrame, ParsedFrame, decode_frame, encode_frame,
+};
+pub use hello::{HelloError, HelloPayload, VersionPair};
+pub use hello_ack::{HelloAckError, HelloAckPayload};
+pub use keepalive::{KeepAliveError, KeepAlivePayload};
+pub use manifest::{CompressionSpec, FecSpec, ManifestError, ManifestPayload};
+
 /// Protocol magic bytes.
 pub const OTX_MAGIC: [u8; 4] = *b"OTX1";
 /// OTX/1 fixed header length in bytes.

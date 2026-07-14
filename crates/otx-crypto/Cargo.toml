@@ -10,3 +10,15 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+chacha20poly1305.workspace = true
+x25519-dalek.workspace = true
+hkdf.workspace = true
+sha2.workspace = true
+hmac.workspace = true
+zeroize.workspace = true
+thiserror.workspace = true
+rand.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+otx-protocol = { path = "../otx-protocol", version = "0.1.0" }

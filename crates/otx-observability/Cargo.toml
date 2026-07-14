@@ -10,3 +10,8 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+otx-camera = { path = "../otx-camera", version = "0.1.0" }
+otx-storage = { path = "../otx-storage", version = "0.1.0" }
+otx-transfer = { path = "../otx-transfer", version = "0.1.0" }
+otx-fec = { path = "../otx-fec", version = "0.1.0" }
+uuid.workspace = true

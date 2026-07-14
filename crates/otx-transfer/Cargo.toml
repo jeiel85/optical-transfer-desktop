@@ -12,9 +12,15 @@ workspace = true
 [dependencies]
 otx-protocol = { path = "../otx-protocol", version = "0.1.0" }
 otx-storage = { path = "../otx-storage", version = "0.1.0" }
+otx-fec = { path = "../otx-fec", version = "0.1.0" }
+sha2.workspace = true
 thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util"] }
+zstd.workspace = true
 
 [dev-dependencies]
-sha2.workspace = true
 tempfile.workspace = true
-tokio = { workspace = true, features = ["rt-multi-thread", "macros", "fs"] }
+async-trait.workspace = true
+otx-testkit = { path = "../otx-testkit", version = "0.1.0" }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "fs", "io-util"] }
+uuid.workspace = true

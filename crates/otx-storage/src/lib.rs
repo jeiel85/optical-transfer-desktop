@@ -17,7 +17,7 @@ pub use fingerprint::FileFingerprint;
 pub use journal::{JOURNAL_FORMAT_VERSION, TransferJournalV1, read_journal, write_journal_atomic};
 pub use receive::{
     AbortPolicy, AcceptedFile, CommittedFile, FilesystemReceiveStorage, PartialFile,
-    ReceiveStorage, ResumeJournal, VerifiedFile, journal_path_for, partial_path_for,
+    ReceiveStorage, ResumeJournal, VerifiedFile, journal_path_for, partial_path_for, sha256_file,
     validate_leaf_filename,
 };
 pub use resume::{
